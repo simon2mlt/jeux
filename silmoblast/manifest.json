@@ -1,1 +1,1 @@
-{"name":"Silmoblast","short_name":"Silmoblast","start_url":"./","scope":"./","display":"fullscreen","orientation":"portrait","background_color":"#ff9dbb","theme_color":"#ff9dbb","icons":[{"src":"icone.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Silmoblast","short_name":"Silmoblast","start_url":"./","scope":"./","display":"fullscreen","orientation":"portrait","background_color":"#ff9dbb","theme_color":"#ff9dbb","icons":[{"src":"icone.png?v=2","sizes":"512x512","type":"image/png"}]}
