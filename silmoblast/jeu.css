@@ -114,4 +114,8 @@
 .panneau{background-color:var(--puits2)}.gain{background:linear-gradient(#0003,#0003),var(--puits2)!important}
 .tete,.panneau>h2{background:linear-gradient(#ffffff14,#0000),linear-gradient(#12052a4d,#12052a4d),var(--nuit)}
 .panneau .styles .b,.panneau .coll .b{text-align:center;line-height:1.15}
+/* plein écran, y compris sous la barre du bas de l'iPhone */
+html,body{inset:auto;top:0;left:0;width:100%;height:100vh;height:var(--H,100vh);background:var(--fond,#24083f)}
+body{position:absolute}#app{position:absolute;inset:0;overflow:hidden}
+#charge{bottom:auto!important;height:100vh;height:var(--H,100vh)}
 #menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}

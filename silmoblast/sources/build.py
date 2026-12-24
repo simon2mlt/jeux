@@ -92,6 +92,9 @@ r('<div class="ligneR">Musique<input','<div class="ligneR">${sb_IC.musique}<span
 r('`<div class="ligneR"><span>${t}<small>','`<div class="ligneR">${sb_IC[e]}<span>${t}<small>')
 r('<div class="ligneR" style="border:0;padding-bottom:0"><span>Style','<div class="ligneR">${sb_IC.style}<span>Style')
 r('n[e.dataset.v]=+e.value,','n[e.dataset.v]=+e.value,e.style.setProperty("--v",e.value),')
+# --- plein écran : une fois installé, iOS annonce une hauteur amputée de la barre d'état
+r('function jr(){Xs=innerWidth,us=innerHeight,','function sb_haut(){let h=innerHeight,q=screen.height;if((navigator.standalone||matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches)&&innerWidth<innerHeight&&q>h&&q-h<140)h=q;document.documentElement.style.setProperty("--H",h+"px");return h}function jr(){Xs=innerWidth,us=sb_haut(),')
+r('document.documentElement.style.setProperty("--nuit",xt[t].plateau),document','document.documentElement.style.setProperty("--fond",xt[t].plateau),document.documentElement.style.setProperty("--nuit",xt[t].plateau),document')
 open(os.path.join(sortie,'jeu.js'),'w',encoding='utf-8').write(lire('src/compteur.js')+s)
 open(os.path.join(sortie,'jeu.css'),'w',encoding='utf-8').write(lire('src/base.css')+lire('src/compteur.css')+lire('src/interface.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}')
 import shutil
