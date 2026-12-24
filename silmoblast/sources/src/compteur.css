@@ -1,0 +1,18 @@
+#feu{position:absolute;left:0;top:0;width:100%;pointer-events:none}#score{opacity:0}
+#combo{height:46px;border-radius:20px;background:linear-gradient(180deg,#ffd84a,#ff9d00)!important;color:var(--encre);box-shadow:0 4px 0 #0000003d,0 6px 16px #0005;padding:5px 13px}
+#combo big{font-size:28px!important;-webkit-text-stroke:5px var(--encre);paint-order:stroke fill;color:#fff}
+#combo p i{background:#ffffff70;box-shadow:0 0 0 1.5px #2a143055}
+#combo[data-n="1"]{background:linear-gradient(180deg,#ffb02e,#ff5a00)!important}
+#combo[data-n="2"]{background:linear-gradient(180deg,#ff7a2e,#e3122e)!important;height:50px}
+#combo[data-n="3"]{background:linear-gradient(180deg,#ff6cc4,#d8108a)!important;height:52px}
+#combo[data-n="4"]{background:linear-gradient(180deg,#b47aff,#5d17dc)!important;height:54px}
+#combo[data-n="5"]{background:linear-gradient(180deg,#5fe0ff,#0a5cf0)!important;height:56px}
+#combo[data-n="2"] big{font-size:31px!important}#combo[data-n="3"] big,#combo[data-n="4"] big{font-size:33px!important}#combo[data-n="5"] big{font-size:35px!important}
+#combo.saut{animation:saut2 .5s}@keyframes saut2{0%{transform:translate(-50%) scale(.8)}28%{transform:translate(-50%) rotate(-9deg) scale(1.42)}52%{transform:translate(-50%) rotate(5deg) scale(.95)}}
+.cri{position:absolute;left:0;right:0;text-align:center;pointer-events:none;white-space:nowrap;font:900 46px/1.15 Unbounded;letter-spacing:-.03em;animation:cri 1.45s both}
+.cri span{display:inline-block;position:relative;animation:criL .5s both cubic-bezier(.2,1.7,.4,1);animation-delay:calc(var(--i)*22ms)}
+.cri span:before{content:attr(data-l);position:absolute;left:0;top:0;-webkit-text-stroke:.24em var(--encre);color:var(--encre);z-index:-1;text-shadow:0 .1em 0 var(--encre)}
+.cri span b{font-weight:900;background:linear-gradient(180deg,var(--h) 22%,var(--c) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes criL{0%{opacity:0;transform:translateY(-34px) scale(2.6) rotate(-14deg)}}
+@keyframes cri{0%{transform:rotate(-4deg)}14%{transform:rotate(-4deg) scale(1.08)}22%,70%{transform:rotate(-4deg);opacity:1}to{transform:rotate(-2deg) translateY(-34px) scale(1.12);opacity:0}}
+#prog{margin-top:8px;text-shadow:0 1px 3px #000c,0 0 8px #0009}.lieu{top:57%}
