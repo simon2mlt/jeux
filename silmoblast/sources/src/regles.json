@@ -1,0 +1,38 @@
+[
+ [
+  "suites=0;aide=0;constructor",
+  "suites=0;aide=0;offre=0;dern=0;attente=7;offres=0;offresOk=0;blocs=0;ote=null;constructor"
+ ],
+ [
+  "if(this.mode===\"defi\")e=[0,1,2].map(()=>this.tirer());else{",
+  "this.offre=0;let oc=this.occasion();if(oc)e=oc;else if(this.mode===\"defi\")e=[0,1,2].map(()=>this.tirer());else{"
+ ],
+ [
+  "peut(e){let t=this.bac[e];",
+  "occasion(){if(this.mode!==\"classique\"&&this.mode!==\"magie\"||this.aide>0||this.serie-this.dern<this.attente)return null;let q=this.b.filter(Boolean).length;if(q<8||q>42)return null;\nlet s=sb_occasion(this.b,this.rnd,25,q>>1<11?q>>1:11);if(!s)return null;\nif(s.ote.length)this.ote=s.ote.map(q=>({q,k:this.b[q],g:this.gem[q]}));for(let q of s.ote)this.b[q]=this.gem[q]=0;for(let i=0;i<64;i++)this.gem[i]===4&&(this.gem[i]=0);\nthis.offre=1;this.offres++;this.dern=this.serie;this.attente=9+Math.floor(this.rnd()*6);return s.pieces.map(p=>p.f).sort(()=>this.rnd()-.5)}peut(e){let t=this.bac[e];"
+ ],
+ [
+  "(d=!0,this.vides++)",
+  "(d=!0,this.vides++,this.offre&&(this.offresOk++,this.offre=0),this.blocs=(this.blocs+1+Math.floor(this.rnd()*8))%9+1)"
+ ],
+ [
+  "h+=f+(d?300:0)",
+  "h+=f+(d?Math.min(1500,250+250*this.vides):0)"
+ ],
+ [
+  "suites:0,aide:0},e,",
+  "suites:0,aide:0,offre:0,dern:e.serie||0,attente:4,offres:0,offresOk:0,blocs:0,ote:null},e,"
+ ],
+ [
+  "let s=this.bac[e];if(!s||this.fini||",
+  "let s=this.bac[e];this.ote=null;if(!s||this.fini||"
+ ],
+ [
+  "neuf:m,combo:this.combo,",
+  "neuf:m,ote:this.ote,offre:m&&this.offre,combo:this.combo,"
+ ],
+ [
+  "this.rnd()<(this.mode===\"aventure\"?.4:",
+  "!this.offre&&this.rnd()<(this.mode===\"aventure\"?.4:"
+ ]
+]

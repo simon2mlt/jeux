@@ -95,6 +95,19 @@ r('n[e.dataset.v]=+e.value,','n[e.dataset.v]=+e.value,e.style.setProperty("--v",
 # --- plein écran : une fois installé, iOS annonce une hauteur amputée de la barre d'état
 r('function jr(){Xs=innerWidth,us=innerHeight,','addEventListener("scroll",()=>{(scrollX||scrollY)&&scrollTo(0,0)},{passive:!0});function sb_haut(){let h=innerHeight,q=screen.height;if((navigator.standalone||matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches)&&innerWidth<innerHeight&&q>h&&q-h<140)h=q;let z=document.documentElement.style;z.setProperty("--H",h+"px");z.setProperty("--D",h-innerHeight+"px");return h}function jr(){Xs=innerWidth,us=sb_haut(),')
 r('document.documentElement.style.setProperty("--nuit",xt[t].plateau),document','document.documentElement.style.setProperty("--fond",xt[t].plateau),document.documentElement.style.setProperty("--nuit",xt[t].plateau),document')
+# --- grille à vider : règles, annonce, fête et nouveaux blocs
+import json
+for a,b in json.loads(lire('src/regles.json')):r(a,b)
+r('var Um=0,Hf=1',lire('src/occasion.js')+'var Um=0,Hf=1')
+r('nn.copy(ko[n][(e-1)%7])','nn.copy(ko[sb_bl(n)][(e-1)%7])')
+r('is[_c+Ht.matiere]:is[n];','is[_c+Ht.matiere]:is[sb_bl(n)],sb_bl=n=>Ge.blocs?(n+Ge.blocs)%xt.length:n;')
+r('ts=n=>ko[Tt][(n-1)%7]','ts=n=>ko[sb_bl(Tt)][(n-1)%7]')
+r('Ge.cible=0,jr(),','Ge.cible=0,Ge.blocs=n.blocs||0,sb_badge(!1),jr(),')
+r('n.bloque()&&!n.secours()&&(zt=!0,setTimeout(Df,700))','n.bloque()&&!n.secours()&&(zt=!0,setTimeout(Df,700)),n.offre&&setTimeout(()=>{Q===n&&n.offre&&sb_possible(n.b,n.bac.filter(Boolean).map(q=>q.f))&&sb_badge(!0)},500)')
+r('Me("#hud").classList.add("off"),Ge.cible=1,','Me("#hud").classList.add("off"),Ge.cible=1,Ge.blocs=0,sb_badge(!1),')
+i=s.index('o.vide&&setTimeout(()=>{Dc()');j=s.index('},650)',i)+6;s=s[:i]+'o.vide&&sb_fete(i,o.pts)'+s[j:]
+r('if(Ys(),o.neuf?setTimeout(','if(!ln&&(o.offre?setTimeout(()=>{Q===i&&sb_annonce(i,o.ote)},o.vide?2700:o.n?520:260):(!i.offre||!sb_possible(i.b,i.bac.filter(Boolean).map(q=>q.f)))&&sb_badge(!1)),Ys(),o.neuf?setTimeout(')
+r('function Ef(){','function Ef(){sb_badge(!1);')
 # --- mise à jour automatique : on compare la version au lancement et au retour dans le jeu
 r('navigator.serviceWorker.register("sw.js").catch(()=>{})','navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}),sb_maj(),document.addEventListener("visibilitychange",()=>{document.hidden||sb_maj()})')
 r('async function W1(){','async function sb_maj(){if(Q&&!Ni||!/github\\.io$|localhost/.test(location.hostname))return;try{let v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;if(v&&v!=="SB_VERSION"&&sessionStorage.getItem("sbv")!==v&&!(Q&&!Ni)){sessionStorage.setItem("sbv",v);Sn();location.reload()}}catch{}}async function W1(){')
