@@ -18,7 +18,7 @@
 @keyframes cri{0%{transform:rotate(-4deg)}14%{transform:rotate(-4deg) scale(1.08)}22%,70%{transform:rotate(-4deg);opacity:1}to{transform:rotate(-2deg) translateY(-34px) scale(1.12);opacity:0}}
 #prog{margin-top:8px;text-shadow:0 1px 3px #000c,0 0 8px #0009}.lieu{top:57%}
 #codeS{width:100%;margin-top:12px;padding:12px;border-radius:16px;border:2px solid #0000002b;background:#fff;color:var(--encre);font:500 16px/1.3 ui-monospace,monospace;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto}#etatS{min-height:1.4em;margin-top:8px;font-weight:700}
-/* Interface de Silmoblast : plateaux encadrés et blocs à facettes, aux couleurs de l'univers en cours */
+#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}/* Interface de Silmoblast : plateaux encadrés et blocs à facettes, aux couleurs de l'univers en cours */
 :root{--cadre:#a8703c;--puits:#40301d;--or:#ffb81f;--turq:#0fae9f;--viol:#7a3cf0;--rose:#f02f78;--vert:#35b344}
 .rond,.panneau .b,.gros,.mode,.nav,.pv,#cles,.gain,#combo,#comp,.nav i{border-style:solid;border-color:var(--k);border-color:color-mix(in srgb,var(--k),#fff 58%) color-mix(in srgb,var(--k),#16002e 22%) color-mix(in srgb,var(--k),#16002e 46%) color-mix(in srgb,var(--k),#fff 24%);background:linear-gradient(#ffffff24,#00000014) var(--k)}
 .panneau .b,.gros,.rond,.pv,.nav{box-shadow:0 4px 0 #0000004d;transition:transform .09s}
@@ -124,4 +124,3 @@ html,body{position:static;inset:auto;overflow:visible;width:100%;height:100vh;he
 #menu{padding-bottom:calc(var(--bas) + 10px)}
 .panneau{max-height:calc(100% - env(safe-area-inset-top) - var(--bas) - 24px);translate:0 calc((env(safe-area-inset-top) - var(--bas))/2)}
 .panneau.perdu{bottom:calc(var(--bas) + 10px);translate:none}
-#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}

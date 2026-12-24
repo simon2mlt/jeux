@@ -95,8 +95,14 @@ r('n[e.dataset.v]=+e.value,','n[e.dataset.v]=+e.value,e.style.setProperty("--v",
 # --- plein écran : une fois installé, iOS annonce une hauteur amputée de la barre d'état
 r('function jr(){Xs=innerWidth,us=innerHeight,','addEventListener("scroll",()=>{(scrollX||scrollY)&&scrollTo(0,0)},{passive:!0});function sb_haut(){let h=innerHeight,q=screen.height;if((navigator.standalone||matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches)&&innerWidth<innerHeight&&q>h&&q-h<140)h=q;let z=document.documentElement.style;z.setProperty("--H",h+"px");z.setProperty("--D",h-innerHeight+"px");return h}function jr(){Xs=innerWidth,us=sb_haut(),')
 r('document.documentElement.style.setProperty("--nuit",xt[t].plateau),document','document.documentElement.style.setProperty("--fond",xt[t].plateau),document.documentElement.style.setProperty("--nuit",xt[t].plateau),document')
-open(os.path.join(sortie,'jeu.js'),'w',encoding='utf-8').write(lire('src/compteur.js')+s)
-open(os.path.join(sortie,'jeu.css'),'w',encoding='utf-8').write(lire('src/base.css')+lire('src/compteur.css')+lire('src/interface.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}')
+# --- mise à jour automatique : on compare la version au lancement et au retour dans le jeu
+r('navigator.serviceWorker.register("sw.js").catch(()=>{})','navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}),sb_maj(),document.addEventListener("visibilitychange",()=>{document.hidden||sb_maj()})')
+r('async function W1(){','async function sb_maj(){if(Q&&!Ni||!/github\\.io$|localhost/.test(location.hostname))return;try{let v=(await(await fetch("version.json",{cache:"no-store"})).json()).v;if(v&&v!=="SB_VERSION"&&sessionStorage.getItem("sbv")!==v&&!(Q&&!Ni)){sessionStorage.setItem("sbv",v);Sn();location.reload()}}catch{}}async function W1(){')
+r('Revoir le tutoriel")}${ht("sauve","","Ma progression")}</div>','Revoir le tutoriel")}${ht("sauve","","Ma progression")}</div><p class="note" style="text-align:center">Version SB_VERSION</p>')
+css=lire('src/base.css')+lire('src/compteur.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}'+lire('src/interface.css')
+import hashlib
+js=lire('src/compteur.js')+s;v=hashlib.sha1((js+css).encode()).hexdigest()[:6]
+for n,t in(('jeu.js',js.replace('SB_VERSION',v)),('jeu.css',css),('version.json','{"v":"%s"}'%v)):open(os.path.join(sortie,n),'w',encoding='utf-8').write(t)
 import shutil
 os.makedirs(os.path.join(sortie,'musique'),exist_ok=True)
 for f in glob.glob(os.path.join(ici,'musique/*.js')):
