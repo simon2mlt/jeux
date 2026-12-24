@@ -37,11 +37,56 @@ r('Xr=Ee.currentTime+.1,setInterval(S1,60)','Xr=Ee.currentTime+.1,chargerVoix(),
 r('r:{sons:.9,musique:.5,vibre:!0,reduits:!1,style:-1}','r:{sons:.9,musique:.5,voix:!0,vibre:!0,reduits:!1,style:-1}')
 r('G1=[["vibre"','G1=[["voix","Voix","Super, Strike, Amazing\\u2026 quand tu encha\\xEEnes"],["vibre"')
 # --- annonces : lignes d'un coup, puis paliers du multiplicateur
-r('um=[3,5,8,10,15],C1=["","","Super","\\xC9norme","Monstrueux","L\\xE9gendaire","Silmo !!"];','''um=[3,5,8,10,15],C1=["","","Super !","Strike !","Amazing !","\\xC9norme !","Silmoblast !"],cC=["","","super","strike","amazing","enorme","silmoblast"],
-cT=["","","#ffb800","#ff4a1c","#ff1a9c","#7d2cf5","#1597ff"],cH=["","","#fff8c0","#ffe04a","#ffd0f4","#f1d2ff","#e8ffff"],
-mP=["Encha\\xEEnement !","En feu !","Incredible !","Unstoppable !","L\\xE9gendaire !"],mC=["enchainement","enfeu","incredible","unstoppable","legendaire"],mT=["#ff7600","#ff2424","#ff1a9c","#7d2cf5","#1597ff"],mH=["#fff36b","#ffe04a","#ffd0f4","#f1d2ff","#e8ffff"],
-Cri=(n,e,c,h)=>{let i=Math.min(58,(Xs-44)/n.length*1.24);qs(`<div class="cri" style="top:${e}px;font-size:${i}px;--c:${c};--h:${h}">${[...n].map((s,r)=>s===" "?" ":`<span data-l="${s}" style="--i:${r}"><b>${s}</b></span>`).join("")}</div>`,1500)};''')
-r('setTimeout(()=>Yr(C1[Math.min(6,o.n)],y,xt[Xc(fs)].pal[s.k%7]),100+f*1e3)','setTimeout(()=>{let z=Math.min(6,o.n);Cri(C1[z],y,cT[z],cH[z]),crier(cC[z],0,1+Math.min(.12,(o.combo-1)*.012))},100+f*1e3)')
-r('mf(o.combo),Yr("\\xD7"+o.combo,qt(0,o.n>1?-.6:1.6)[1],["#ffd23f","#ff9d2e","#ff5ea8","#b98cff","#5ff0ff"][um.indexOf(o.combo)])','mf(o.combo);let z=um.indexOf(o.combo);Cri(mP[z],qt(0,o.n>1?-.6:1.6)[1],mT[z],mH[z]),crier(mC[z])')
+r('um=[3,5,8,10,15],C1=["","","Super","\\xC9norme","Monstrueux","L\\xE9gendaire","Silmo !!"];','''um=[3,5,8,10,15],C1=["","","Super !","Strike !","Amazing !","\\xC9norme !","Silmoblast !"],sb_cC=["","","super","strike","amazing","enorme","silmoblast"],
+sb_cT=["","","#ffb800","#ff4a1c","#ff1a9c","#7d2cf5","#1597ff"],sb_cH=["","","#fff8c0","#ffe04a","#ffd0f4","#f1d2ff","#e8ffff"],
+sb_mP=["Encha\\xEEnement !","En feu !","Incredible !","Unstoppable !","L\\xE9gendaire !"],sb_mC=["enchainement","enfeu","incredible","unstoppable","legendaire"],sb_mT=["#ff7600","#ff2424","#ff1a9c","#7d2cf5","#1597ff"],sb_mH=["#fff36b","#ffe04a","#ffd0f4","#f1d2ff","#e8ffff"],
+sb_Cri=(n,e,c,h)=>{let i=Math.min(58,(Xs-44)/n.length*1.24);qs(`<div class="cri" style="top:${e}px;font-size:${i}px;--c:${c};--h:${h}">${[...n].map((s,r)=>s===" "?" ":`<span data-l="${s}" style="--i:${r}"><b>${s}</b></span>`).join("")}</div>`,1500)};''')
+r('setTimeout(()=>Yr(C1[Math.min(6,o.n)],y,xt[Xc(fs)].pal[s.k%7]),100+f*1e3)','setTimeout(()=>{let z=Math.min(6,o.n);sb_Cri(C1[z],y,sb_cT[z],sb_cH[z]),crier(sb_cC[z],0,1+Math.min(.12,(o.combo-1)*.012))},100+f*1e3)')
+r('mf(o.combo),Yr("\\xD7"+o.combo,qt(0,o.n>1?-.6:1.6)[1],["#ffd23f","#ff9d2e","#ff5ea8","#b98cff","#5ff0ff"][um.indexOf(o.combo)])','mf(o.combo);let z=um.indexOf(o.combo);sb_Cri(sb_mP[z],qt(0,o.n>1?-.6:1.6)[1],sb_mT[z],sb_mH[z]),crier(sb_mC[z])')
+# --- vraies musiques : une par univers, deux couches (thème, rythme quand on enchaîne)
+r('for(Xr<n&&(Xr=n+.03);Xr<n+.16;){let t=Xr,i=$h%16,','for(Xr<n&&(Xr=n+.03);Xr<n+.16;){if($h%16===0)M1(Xr,480/_t.bpm);$h++;Xr+=30/_t.bpm}for(;!1;){let t=Xr,i=$h%16,')
+r('var VOIX={','''var sb_MN=["foret","ocean","montagne","cascade","desert","volcan","ciel","espace","confiserie","fanfare"],sb_MB={},sb_mA=null,sb_mV=null,sb_mL=new Set;
+window.MUSIQUE=(k,L,b)=>{sb_MB[k]={L,b};jouerMus()};
+function musique(i){sb_mV=sb_MN[i]||sb_MN[0];jouerMus()}
+function sb_octets(b){let s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
+function jouerMus(){let k=sb_mV;if(!k||Ic.m<.01||sb_mA&&sb_mA.k===k)return;let d=sb_MB[k];if(!d){if(!sb_mL.has(k)){sb_mL.add(k);let e=document.createElement("script");e.src="musique/"+k+".js";e.onerror=()=>{sb_mL.delete(k);e.remove()};e.onload=()=>e.remove();document.head.append(e)}return}
+if(!Ee||d.dec)return;d.dec=!0;Promise.all(d.b.map(b=>new Promise((o,n)=>Ee.decodeAudioData(sb_octets(b),o,n)))).then(B=>{d.dec=!1;if(sb_mV!==k)return jouerMus();if(sb_mA&&sb_mA.k===k)return;let t=Ee.currentTime+.08,v=sb_mA;if(v){v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+1.6);v.s.forEach(x=>x.stop(t+1.7))}
+let g=Ee.createGain(),r=Ee.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.15,t+(v?1.8:1.2));g.connect(On);r.gain.value=0;r.connect(g);let s=B.map((b,i)=>{let x=Ee.createBufferSource();x.buffer=b;x.loop=!0;x.loopStart=.25;x.loopEnd=.25+d.L;x.connect(i?r:g);x.start(t,.25);return x});sb_mA={k,g,r,s};sb_couche()}).catch(()=>{d.dec=!1})}
+function sb_couche(){if(sb_mA){let e=Jh?1:sm;sb_mA.r.gain.setTargetAtTime(e<.1?0:.55+e*.75,Ee.currentTime,e<.1?.9:.35)}}
+var VOIX={''')
+r('chargerVoix(),setInterval(S1,60)','chargerVoix(),jouerMus(),setInterval(S1,60)')
+r('$o=n=>{sm=n}','$o=n=>{sm=n;sb_couche()}')
+r('Yo=n=>{if(Jh=n,n&&Mt())','Yo=n=>{if(Jh=n,sb_couche(),n&&Mt())')
+r('Ee.currentTime,.1))}var Kh','Ee.currentTime,.1));jouerMus()}var Kh')
+r('let t=Xc(n);jh(t),','let t=Xc(n);jh(t),(Q||!sb_mV)&&musique(t),')
+r('Sn(),Qo(Q?fs:X.mondeMax),bf()','Sn(),Qo(Q?fs:X.mondeMax),musique(Xc(Q?fs:X.mondeMax)),bf()')
+# --- progression : sb_double sauvegarde, tutoriel une seule fois, transfert
+r('var Sn=()=>{try{localStorage.setItem(xm,JSON.stringify(X))}catch{}}','''var sb_co=null,sb_bdd=()=>sb_co||(sb_co=new Promise((o,n)=>{let q=indexedDB.open("silmoblast",1);q.onupgradeneeded=()=>q.result.createObjectStore("s");q.onsuccess=()=>{sb_db=q.result;o(q.result)};q.onerror=n})),sb_db=null,
+sb_put=d=>{d.transaction("s","readwrite").objectStore("s").put(JSON.stringify(X),"x")},sb_double=()=>{try{if(sb_db)return sb_put(sb_db)}catch{sb_co=sb_db=null}sb_bdd().then(d=>d.transaction("s","readwrite").objectStore("s").put(JSON.stringify(X),"x")).catch(()=>{})},sb_minD=0,tard=!1,sb_joue=n=>!!n&&(n.vu||n.parties?.length||n.enCours),
+appliquer=n=>{Object.assign(X,n,{r:{...X.r,...n.r}})},
+restaurer=()=>sb_joue(X)?(sb_double(),Promise.resolve()):Promise.race([sb_bdd().then(d=>new Promise(o=>{let q=d.transaction("s").objectStore("s").get("x");q.onsuccess=()=>o(q.result);q.onerror=()=>o()})).then(t=>{let n=t&&JSON.parse(t);if(!tard&&sb_joue(n)){appliquer(n);Sn()}}).catch(()=>{}),new Promise(o=>setTimeout(()=>{tard=!0;o()},2500))]);
+navigator.storage?.persist?.().catch(()=>{});
+var Sn=()=>{try{localStorage.setItem(xm,JSON.stringify(X))}catch{}clearTimeout(sb_minD);sb_minD=setTimeout(sb_double,400)}''')
+r('Fh(Me("canvas")),jr(),','await restaurer(),Fh(Me("canvas")),jr(),')
+r('n==="classique"&&!X.vu?Hc(1)','n==="classique"&&!sb_joue(X)?Hc(1)')
+r('X.vu?Ui($r("classique")):Hc(1)','joue(X)?Ui($r("classique")):Hc(1)')
+r('function Hc(n){ln=n;','function Hc(n){ln=n;X.vu=!0;Sn();')
+r('document.addEventListener("visibilitychange",()=>{','addEventListener("pagehide",()=>{ps();sb_double()});document.addEventListener("visibilitychange",()=>{')
+r('document.addEventListener("contextmenu",n=>n.preventDefault())','document.addEventListener("contextmenu",n=>n.target.tagName!=="TEXTAREA"&&n.preventDefault())')
+r("""${ht("tuto","","Revoir le tutoriel",'style="margin-top:14px;text-decoration:underline;padding:10px 0"')}""","""<div class="fp">${ht("tuto","","Revoir le tutoriel")}${ht("sauve","","Ma progression")}</div>""")
+r('let[e,t]=n.split(":");if(e==="jouer")','let[e,t]=n.split(":");if(e==="sauve"||e==="copieS"||e==="colleS"||e==="remplaceS")return sauvegarde(e);if(e==="jouer")')
+r('function Wc(n){','''var sb_recu=null;
+function sauvegarde(e){let dire=t=>{let q=Me("#etatS");if(q)q.textContent=t},T=()=>Me("#codeS");
+if(e==="sauve"){sb_recu=null;di(`<div class="panneau">${Lf("Ma progression")}<p>Elle se garde toute seule sur cet appareil. Le code sert \xE0 la transf\xE9rer, ou \xE0 la mettre de c\xF4t\xE9 avant de supprimer l\u2019ic\xF4ne.</p><textarea id="codeS" rows="3" spellcheck="false" autocapitalize="off" aria-label="Code de progression" placeholder="Colle un code ici pour le r\xE9cup\xE9rer"></textarea><p id="etatS" role="status"></p><div class="fp">${ht("copieS","","Copier mon code")}${ht("colleS","prim","R\xE9cup\xE9rer")}</div></div>`)}
+else if(e==="copieS"){let c="SB1."+btoa(unescape(encodeURIComponent(JSON.stringify({...X,parties:X.parties.slice(-200)}))));T().value=c;T().select();(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>dire("Code copi\xE9. Colle-le dans Notes pour le garder."),()=>dire("S\xE9lectionne le code et copie-le."))}
+else if(e==="colleS"){let lire=c=>{try{c=c.trim();if(!c.startsWith("SB1."))throw 0;let n=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!Array.isArray(n.parties)||typeof n.rec!=="object"||!n.rec)throw 0;sb_recu=n;let q=Me(".panneau .fp");q.innerHTML=ht("sauve","","Annuler")+ht("remplaceS","prim","Remplacer");dire(`Ce code : record ${at(n.rec.classique||0)}, ${n.parties.length} parties. Ici : record ${at(X.rec.classique||0)}, ${X.parties.length} parties. Remplacer ?`)}catch{dire("Ce code n\u2019est pas valable.")}};
+if(T().value.trim())lire(T().value);else if(navigator.clipboard?.readText)navigator.clipboard.readText().then(c=>{T().value=c;lire(c)},()=>dire("Colle d\u2019abord ton code dans la case."));else dire("Colle d\u2019abord ton code dans la case.")}
+else if(sb_recu){X.enCours=null;appliquer(sb_recu);sb_recu=null;Q=null;Sn();sb_double();qo(X.r.sons,X.r.musique);Ht.reduits=X.r.reduits;Ht.matiere=X.matiere||0;Ht.eclat=X.eclat||0;as();df()}}
+function Wc(n){''')
 open(os.path.join(sortie,'jeu.js'),'w',encoding='utf-8').write(lire('src/compteur.js')+s)
 open(os.path.join(sortie,'jeu.css'),'w',encoding='utf-8').write(lire('src/base.css')+lire('src/compteur.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}')
+import shutil
+os.makedirs(os.path.join(sortie,'musique'),exist_ok=True)
+for f in glob.glob(os.path.join(ici,'musique/*.js')):
+    d=os.path.join(sortie,'musique',os.path.basename(f))
+    if os.path.abspath(f)!=os.path.abspath(d):shutil.copy(f,d)
