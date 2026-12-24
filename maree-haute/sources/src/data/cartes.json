@@ -1,0 +1,8 @@
+[
+{"id":"plage","nom":"Grande plage","chemin":[[0,2],[15,2],[15,5],[4,5],[4,8],[17,8],[17,10],[19,10]],"basses":12,"sable":"#F3DDAE","sentier":"#C79A5B","mer":"#5FB7C6","table":"#e9b98f","soleil":"#fff1d6","txt":"Trois longues lignes parallèles"},
+{"id":"crique","nom":"Crique","chemin":[[0,9],[5,9],[5,2],[10,2],[10,9],[15,9],[15,4],[19,4]],"basses":16,"sable":"#EFDCC0","sentier":"#B98F6A","mer":"#3FA39B","table":"#9fb58f","soleil":"#fff4e2","txt":"Deux boucles, 16 cases basses"},
+{"id":"jetee","nom":"Jetée","chemin":[[0,5],[7,5],[7,1],[13,1],[13,10],[17,10],[17,6],[19,6]],"basses":18,"pontons":[[1,10],[2,10],[3,10],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[12,10]],"sable":"#E6D3B1","sentier":"#A98258","mer":"#4A86B0","table":"#8fa9b8","soleil":"#f4f3ea","txt":"12 cases de ponton insensibles à la marée"},
+{"id":"dunes","nom":"Dunes","chemin":[[2,0],[2,9],[8,9],[8,4],[14,4],[14,9],[19,9]],"basses":12,"vent":true,"sable":"#F5D9A0","sentier":"#D0924C","mer":"#79BDB4","table":"#d9a36b","soleil":"#ffedc4","txt":"Le vent réduit de 1 case la portée des cerfs-volants"},
+{"id":"port","nom":"Port de poche","chemin":[[0,3],[12,3],[12,8],[6,8],[6,10],[19,10]],"basses":6,"barques":[[4,0],[2,6],[8,5],[15,5],[16,1]],"sable":"#E3D8C4","sentier":"#9A8468","mer":"#3E7F95","table":"#7f8f93","soleil":"#f2f0ea","txt":"20 cases occupées par des barques"},
+{"id":"recif","nom":"Récif","chemin":[[0,6],[9,6],[9,3],[16,3],[16,8],[19,8]],"basses":24,"sable":"#F0D6C2","sentier":"#B9745C","mer":"#2F9CB0","table":"#a88a94","soleil":"#ffdcc0","txt":"Chemin très court, 24 cases basses"}
+]

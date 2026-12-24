@@ -24,6 +24,7 @@ span{display:block;font-size:19px;margin-top:14px}
 <script>
 // Un jeu = une ligne : dossier, titre, phrase, couleur
 const JEUX=[
+['maree-haute','Marée haute','Défends ton château de sable, 30 vagues et 6 plages miniatures.','#8fcfd6'],
 ['tenez-vous-bien','Tenez-vous bien','Conduis le dernier bus sans faire tomber les passagers.','#dfe8a8']
 ];
 for(const [d,t,p,c] of JEUX){const a=document.createElement('a');a.href=d+'/';a.style.background=c;a.innerHTML='<b></b><span></span>';a.children[0].textContent=t;a.children[1].textContent=p;document.getElementById('l').append(a)}

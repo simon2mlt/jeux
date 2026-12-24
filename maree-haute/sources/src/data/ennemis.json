@@ -1,0 +1,12 @@
+[
+{"id":"puce","nom":"Puce de sable","pv":4,"vitesse":1.6,"armure":0,"gain":3,"vies":1,"txt":"Minuscule et rapide, elle arrive en masse.","conseil":"Les dégâts de zone la balaient."},
+{"id":"crabe","nom":"Crabe","pv":12,"vitesse":1,"armure":0,"gain":6,"vies":1,"txt":"L’ennemi de base, sans surprise.","conseil":"Quelques pelles bien placées suffisent."},
+{"id":"bernard","nom":"Bernard-l’hermite","pv":24,"vitesse":1,"armure":1,"gain":10,"vies":2,"txt":"À 10 points de vie il perd sa coquille : plus d’armure, mais il file.","conseil":"Garde de quoi le finir près du château."},
+{"id":"goeland","nom":"Goéland","pv":16,"vitesse":1.4,"armure":0,"gain":9,"vies":2,"air":true,"txt":"Il vole tout droit vers le château, sans suivre le chemin.","conseil":"Le moulinet est fait pour lui."},
+{"id":"couteau","nom":"Couteau","pv":20,"vitesse":1.1,"armure":0,"gain":11,"vies":2,"txt":"Visible 3 s, enfoui 3 s. Enfoui, on ne peut pas le viser.","conseil":"Le cerf-volant le voit toujours."},
+{"id":"meduse","nom":"Méduse","pv":30,"vitesse":0.7,"armure":0,"gain":14,"vies":3,"txt":"Elle ralentit de 25 % les défenses à moins de 1,2 case.","conseil":"Vise-la de loin."},
+{"id":"tortue","nom":"Tortue","pv":90,"vitesse":0.5,"armure":2,"gain":30,"vies":5,"txt":"Très résistante, sa carapace absorbe 2 dégâts par coup.","conseil":"La loupe solaire ignore l’armure."},
+{"id":"homard","nom":"Homard","pv":600,"vitesse":0.45,"armure":2,"gain":150,"vies":10,"boss":true,"txt":"Toutes les 10 s, il bloque une défense pendant 3 s.","conseil":"Répartis tes défenses."},
+{"id":"pieuvre","nom":"Pieuvre","pv":1500,"vitesse":0.4,"armure":0,"gain":250,"vies":15,"boss":true,"txt":"Son encre réduit toutes les portées de 30 % pendant 4 s.","conseil":"Place tes défenses au ras du chemin."},
+{"id":"ressac","nom":"Le Ressac","pv":4000,"vitesse":0.35,"armure":3,"gain":0,"vies":20,"boss":true,"txt":"La mer en personne. À 50 % de vie, il fait monter la marée.","conseil":"Assèche tes cases basses avant lui."}
+]
