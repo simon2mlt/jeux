@@ -156,7 +156,16 @@ r('Bn("lignes",o.n),','Bn("lignes",o.n),o.vide&&Bn("videe"),')
 r('var Sn=()=>{','var sb_net=()=>{if(X.mode==="magie")X.mode="classique";if(X.enCours&&X.enCours.mode==="magie")X.enCours=null;if(X.mis&&X.mis.l.some(m=>!w1.find(e=>e.id===m.id)))X.mis=null};sb_net();var Sn=()=>{')
 r('{Object.assign(X,n,{r:{...X.r,...n.r}})},','{Object.assign(X,n,{r:{...X.r,...n.r}});sb_net()},')
 r('joue(X)?Ui($r("classique")):Hc(1)','sb_joue(X)?Ui($r("classique")):Hc(1)',1) if s.count(')joue(X)?') else None
-r('garder:Sn});','garder:Sn,cases:gn,F:()=>sb_F,mus:()=>sb_mA&&[sb_mA.k,sb_mA.s.length,sb_mA.z.gain.value],vague:sb_vague,vN:()=>sb_vN});')
+# --- mode Photo
+r(',["defi","D\\xE9fi du jour",Po+',',["photo","Photo","Reconstruis ta photo en blocs","#7a3cff"],["defi","D\\xE9fi du jour",Po+')
+r('["magie",{b:[[4,0,0],[7,1,0,2],[3,0,1,3],[6,1,1]]}]','["photo",{b:[[6,0,2],[6,1,2],[2,2,2],[6,0,1],[3,1,1],[6,2,1],[3,0,0],[3,1,0],[1,2,0]]}]')
+r('F1=n=>n==="defi"','F1=n=>n==="photo"?(sb_pReste()?"En cours : tableau "+sb_pReste().t+" / "+sb_pReste().n:X.photos?X.photos+(X.photos>1?" photos reconstruites":" photo reconstruite"):"Choisis une image"):n==="defi"')
+r('hm=n=>{Am(n)?','hm=n=>{n==="photo"?sb_photo():Am(n)?')
+r('if(e==="jouer")hm(X.mode)','if(e==="ph")return sb_phAgir(t);if(e==="jouer")hm(X.mode)')
+r('function Rm(n){requestAnimationFrame(Rm);let e=n-Af;Af=n;','function Rm(n){requestAnimationFrame(Rm);let e=n-Af;Af=n;if(sb_Pe){sb_pTick(Math.min(.05,e/1e3));return}')
+r('var sb_recu=null;',lire('src/photo.js')+'var sb_recu=null;')
+r('Hs=null,Q=n,ei=0','sb_Pe&&sb_pFermer(),Hs=null,Q=n,ei=0')
+r('garder:Sn});','garder:Sn,cases:gn,F:()=>sb_F,mus:()=>sb_mA&&[sb_mA.k,sb_mA.s.length,sb_mA.z.gain.value],vague:sb_vague,vN:()=>sb_vN,get P(){return sb_P},get Pe(){return sb_Pe}});')
 css=lire('src/base.css')+lire('src/compteur.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}'+lire('src/interface.css')
 import hashlib
 js=lire('src/compteur.js')+s;v=hashlib.sha1((js+css).encode()).hexdigest()[:6]
