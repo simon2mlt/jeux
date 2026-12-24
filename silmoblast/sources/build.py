@@ -83,8 +83,17 @@ else if(e==="colleS"){let lire=c=>{try{c=c.trim();if(!c.startsWith("SB1."))throw
 if(T().value.trim())lire(T().value);else if(navigator.clipboard?.readText)navigator.clipboard.readText().then(c=>{T().value=c;lire(c)},()=>dire("Colle d\u2019abord ton code dans la case."));else dire("Colle d\u2019abord ton code dans la case.")}
 else if(sb_recu){X.enCours=null;appliquer(sb_recu);sb_recu=null;Q=null;Sn();sb_double();qo(X.r.sons,X.r.musique);Ht.reduits=X.r.reduits;Ht.matiere=X.matiere||0;Ht.eclat=X.eclat||0;as();df()}}
 function Wc(n){''')
+# --- interface aux couleurs de l'univers
+r('document.documentElement.style.setProperty("--nuit",xt[t].plateau),','document.documentElement.style.setProperty("--nuit",xt[t].plateau),document.documentElement.style.setProperty("--puits",xt[t].puits),document.documentElement.style.setProperty("--cadre",xt[t].cadre),')
+r('function bf(){','''var sb_ic=(k,d)=>`<b class="ic" style="--k:${k}"><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg></b>`,sb_IC={sons:sb_ic("#ff7a12",'<path d="M4 9.500h3.500L13 5v14l-5.500-4.500H4z"/><path fill="none" d="M17 9a4.500 4.500 0 0 1 0 6"/>'),musique:sb_ic("#f02f78",'<circle cx="7" cy="17.500" r="2.600"/><circle cx="17" cy="15.500" r="2.600"/><path fill="none" d="M9.600 17.500V6l10-2v11.500"/>'),voix:sb_ic("#7a3cf0",'<path d="M4 4.500h16v11h-9L6.500 20v-4.500H4z"/>'),vibre:sb_ic("#0fae9f",'<rect x="8" y="4" width="8" height="16" rx="1.500"/><path fill="none" d="M4 9v6M20 9v6"/>'),reduits:sb_ic("#2f74e0",'<path d="m12 3 2.300 6.700L21 12l-6.700 2.300L12 21l-2.300-6.700L3 12l6.700-2.300z"/>'),style:sb_ic("#35b344",'<path stroke="none" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>')};
+function bf(){''')
+r('<div class="ligneR">Bruitages<input','<div class="ligneR">${sb_IC.sons}<span>Bruitages</span><input style="--v:${n.sons}" aria-label="Bruitages"')
+r('<div class="ligneR">Musique<input','<div class="ligneR">${sb_IC.musique}<span>Musique</span><input style="--v:${n.musique}" aria-label="Musique"')
+r('`<div class="ligneR"><span>${t}<small>','`<div class="ligneR">${sb_IC[e]}<span>${t}<small>')
+r('<div class="ligneR" style="border:0;padding-bottom:0"><span>Style','<div class="ligneR">${sb_IC.style}<span>Style')
+r('n[e.dataset.v]=+e.value,','n[e.dataset.v]=+e.value,e.style.setProperty("--v",e.value),')
 open(os.path.join(sortie,'jeu.js'),'w',encoding='utf-8').write(lire('src/compteur.js')+s)
-open(os.path.join(sortie,'jeu.css'),'w',encoding='utf-8').write(lire('src/base.css')+lire('src/compteur.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}')
+open(os.path.join(sortie,'jeu.css'),'w',encoding='utf-8').write(lire('src/base.css')+lire('src/compteur.css')+lire('src/interface.css')+'#menu h1{height:min(25vh,50vw)}#menu h1 span{opacity:0}')
 import shutil
 os.makedirs(os.path.join(sortie,'musique'),exist_ok=True)
 for f in glob.glob(os.path.join(ici,'musique/*.js')):
