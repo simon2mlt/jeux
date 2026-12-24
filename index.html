@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Jeux</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEUUDx/f6KiOLzv/s1oqqiEiAAAAgUlEQVR42u2YvQmAMBBGc6JNevdxCAOOl97GEdwnIwhioRDFP1JIwHuvuSN5pPhC4IgxAAAA8IZs1fona+7WWiSdjX2mjK27c8JIgr+++Z5MvkqwbkgQGxsbG1vj9EiCCmYfaY/b08Dso/PNV44EM9oSW+t3PyXXSySIndsGAIAUFpxtDpg4hrMYAAAAAElFTkSuQmCC">
+<style>
+body{margin:0;min-height:100vh;box-sizing:border-box;background:#140f1f;color:#f4f2d8;font-family:"Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+h1,#aide{margin:0 20px 20px;font-size:22px}
+a{display:block;padding:26px 20px 30px;text-decoration:none;color:#140f1f}
+b{display:block;font-size:17vw;line-height:.88;font-weight:800;max-width:5em}
+span{display:block;font-size:19px;margin-top:14px}
+#aide{margin-top:24px;font-size:17px;line-height:1.4;color:#b9a9b5}
+</style>
+</head>
+<body>
+<h1>Jeux</h1>
+<main id="l"></main>
+<p id="aide">Pour l’installer : dans Safari, touche Partager, puis « Sur l’écran d’accueil ».</p>
+<script>
+// Un jeu = une ligne : dossier, titre, phrase, couleur
+const JEUX=[
+['tenez-vous-bien','Tenez-vous bien','Conduis le dernier bus sans faire tomber les passagers.','#dfe8a8']
+];
+for(const [d,t,p,c] of JEUX){const a=document.createElement('a');a.href=d+'/';a.style.background=c;a.innerHTML='<b></b><span></span>';a.children[0].textContent=t;a.children[1].textContent=p;document.getElementById('l').append(a)}
+if(navigator.standalone)document.getElementById('aide').hidden=true;
+</script>
+</body>
+</html>
