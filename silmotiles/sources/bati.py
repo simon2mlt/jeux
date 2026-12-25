@@ -1,37 +1,56 @@
 import json,sys
 from lire import charge
 from accords import T,N
-import main
+import main  # arrangements retirés du jeu, gardés pour mémoire
 Q=1/3
-# id: (fichier, rangée en noires, segments [(a,b,octave)], coupes en noires cumulées ou None, unité d'accord, pédale, tout)
+# id: (fichier, rangée en noires, segments [(a,b,octave)], coupes ou None, unité d'accord, pédale, tout[, batterie, début])
 P={
-'nacht':('nacht-0',.5,[(0,36,0),(36,69,0),(0,69,1)],None,1.5,1,.15),
-'canon':('canon3-0',.5,[(8,48,0),(48,88,0),(88,136,0)],None,1,0,0),
-'gymno':('gymno-0',.5,[(0,48,0),(48,84,0),(84,117,0)],None,3,1,0),
-'gnoss':('gnoss-0',.5,[(0,36,0),(36,68,0),(68,104,0)],None,4,1,0),
-'green':('green-0',.5,[(0,48,0),(48,96,0),(0,48,1)],None,3,1,0),
-'danube':('danube-0',1,[(0,96,0),(0,48,1),(48,99,1)],None,3,1,0),
-'pavane':('pavane-0',.5,[(0,68,0),(104,136,0),(136,168,0)],None,2,1,0),
-'romance':('romance-0',Q,[(0,48,0),(48,78,0),(78,96,0)],None,1,1,.8),
-'menuet':('menuet-0',.5,[(0,48,0),(48,96,0),(0,48,1)],None,1.5,0,0),
+'gnoss':('gnoss-0',.25,[(0,36,0),(36,68,0),(68,104,0)],None,4,1,.2),
+'canon':('canon3-0',.25,[(8,40,0),(48,80,0),(88,128,0)],None,1,0,0),
 'elise':('elise-0',.25,[(0,35,0),(35,57,0),(57,91,0)],None,.5,1,0),
 'lune':('lune-0',Q,[(0,40,0),(40,68,0),(68,92,0)],None,2,1,.75),
-'clair':('clair-0',.5,[(0,36,0),(36,81,0),(81,121.5,0)],None,4.5,1,0),
-'nocturne':('nocturne-0',.5,[(0,48,0),(48,72,0),(72,96,0)],None,1.5,1,0),
+'clair':('clair-0',.25,[(0,36,0),(36,81,0),(81,121.5,0)],None,4.5,1,.4),
+'nocturne':('nocturne-0',.25,[(0,48,0),(48,72,0),(72,96,0)],None,1.5,1,.3),
+'romance':('romance-0',Q,[(0,48,0),(48,78,0),(78,96,0)],None,1,1,.8),
 'pathetique':('pathetique-0',.25,[(0,32,0),(32,48,0),(48,72,0)],None,1,1,.35),
 'prelude':('prelude-0',.25,[(0,28,0),(28,56,0),(56,76,0)],None,4,1,1),
-'largo':('hiver-0',.25,[(0,24,0),(24,48,0),(48,72,0)],None,1,0,-1),
-'brahms':('brahms-0',.5,[(0,48,0),(48,90,0),(90,132,0)],None,3,1,0),
+'largo':('hiver-0',.25,[(0,24,0),(24,48,0),(48,72,0)],None,1,0,.3),
 'k545':('k545-0',.5,[(0,52,0),(52,112,0),(216,292,0)],None,2,0,0),
-'entertainer':('entertainer-0',.25,[(0,40,0),(40,72,0),(72,104,0)],None,1,0,0),
-'grieg':('grieg-0',.5,[(4,68,0),(100,164,0),(164,228,0)],None,2,0,0),
-'arabesque':('arabesque-0',Q,[(0,40,0),(40,100,0),(100,152,0)],None,2,1,.3),
+'grieg':('grieg-0',.5,[(4,68,0),(100,164,0),(164,228,0)],None,2,0,.4),
+'arabesque':('arabesque-0',Q,[(0,40,0),(40,100,0),(100,152,0)],None,2,1,.6),
 'hiver':('hiver-2',.5,[(0,44,0),(44,104,0),(104,132,0)],None,2,0,0),
 'turque':('turque-0',.25,[(0,48,0),(48,96,0),(96,128,0)],None,1,0,0),
 'fantaisie':('fantaisie-0',.25,[(16,56,0),(56,96,0),(128,160,0)],None,2,1,0),
 'orage':('lune-2',.25,[(0,56,0),(56,112,0),(248,256,0)],[56,96,120],2,1,1),
-'ode':(main.ode,.5,None,None,2,1,0),'vent':(main.vent,1,None,None,2,0,0),
-'koro':(main.koro,.5,None,None,2,0,0),'carol':(main.carol,.5,None,None,3,1,0)}
+'revol':('revol-0',.25,[(0,32,0),(32,72,0),(296,332,0)],None,2,1,1),
+'rach5':('rach5-0',.25,[(0,36,0),(52,92,0),(92,132,0)],None,2,0,.3),
+'path1':('path1-0',.5,[(44,108,0),(108,140,0),(316,396,0)],None,2,0,.5),
+'path3':('path3-0',.5,[(0,68,0),(112,164,0),(212,244,0)],None,2,1,.6),
+'bach2':('bach2-0',.25,[(0,48,0),(68,112,0),(112,152,0)],None,4,1,1),
+'bach999':('bach999-0',.25,[(0,36,0),(36,84,0),(102,126,0)],None,3,1,1),
+'toccata':('toccata-0',.25,[(0,64,0),(112,148,0),(156,180,0)],None,2,1,.6),
+'capr24':('capr24-0',.25,[(0,64,0),(128,160,0),(160,192,0)],None,2,0,0),
+'eolienne':('eolienne-0',1/6,[(1,33,0),(33,61,0),(133,149,0)],None,2,1,1),
+'prel16':('prel16-0',.25,[(4,68,0),(68,100,0),(144,184,0)],None,2,1,.5),
+'prel24':('prel24-0',.25,[(0,54,0),(114,153,0),(189,216,0)],None,3,1,1),
+'prel4':('prel4-0',.25,[(1,33,0),(33,65,0),(65,97,0)],None,2,1,1),
+'etude9':('etude9-0',.25,[(0,48,0),(48,84,0),(108,132,0)],None,3,1,.8),
+'imp2':('imp2-0',Q,[(9,54,0),(54,111,0),(189,225,0)],None,3,1,0),
+'imp3':('imp3-0',Q,[(8,40,0),(40,72,0),(72,136,0)],None,4,1,1),
+'imp4':('imp4-0',.25,[(3,51,0),(93,129,0),(165,195,0)],None,3,1,0),
+'recuerdos':('recuerdos-0',.125,[(0,18,0),(18,36,0),(60,84,0)],None,3,1,1),
+'dies':('dies-0',.5,[(0,40,0),(40,108,0),(208,256,0)],None,2,0,.5),
+'rach3':('rach3-0',Q,[(2,46,0),(54,102,0),(106,146,0)],None,2,1,.6),
+'sonate1':('sonate1-0',Q,[(0,36,0),(36,84,0),(84,132,0)],None,2,1,1),
+'minute':('minute-0',.5,[(12,60,0),(60,108,0),(108,204,0)],None,3,1,0),
+'ballade':('ballade-0',.5,[(40,112,0),(1228,1292,0),(1292,1356,0)],None,2,1,.5),
+'scria':('scria-0',.25,[(0,27,0),(27,60,0),(60,75,0)],None,1.5,1,.3),
+'lunet':('lune-0',Q,[(0,56,0),(0,40,0),(40,56,1)],None,2,1,.8,'lent',16),
+'hivert':('hiver-2',.5,[(0,44,0),(44,104,0),(104,132,0)],None,2,0,0,'drill',12),
+'griegt':('grieg-0',.5,[(4,68,0),(100,164,0),(164,228,0)],None,2,0,.4,'drill',32),
+}
+import rap
+for k,f in rap.P.items():P[k]=(f,.5,None,None,4,1,0)
 def viterbi(n,L,u):
     k=int(round(L/u));et=[(r,m) for r in range(12) for m in('','m','7','m7','M7','o','hd','o7')]
     prev=None;back=[]
@@ -74,13 +93,14 @@ def voix(r,m,pre):
         if best is None or c<best[0]:best=(c,v)
     return best[1] if best else pre
 res={}
-for id,(src,q,seg,cut,u,ped,tout) in P.items():
-    notes=[];L=0;cuts=[]
+for id,(src,q,seg,cut,u,ped,tout,*bt) in P.items():
+    notes=[];L=0;cuts=[];BT=[]
     if callable(src):
-        R,G,cuts=src();notes=[(t,p,d,v,0) for t,p,d,v in R]+[(t,p,d,v,1) for t,p,d,v in G];L=cuts[-1]
+        R,G,cuts,BT=src();notes=[(t,p,d,v,0) for t,p,d,v in R]+[(t,p,d,v,1) for t,p,d,v in G];L=cuts[-1]
     else:
         tr,_=charge(f'mid/{src}.mid')
         moy=[sum(x[1] for x in k)/len(k) for _,k in tr]
+        if id=='dies':tr=[k for k in tr if k[0].split(':')[0] in('violinoA','viola','organo','soprano')]
         for a,b,oc in seg:
             g=[]
             for i,(_,k) in enumerate(tr):
@@ -112,6 +132,11 @@ for id,(src,q,seg,cut,u,ped,tout) in P.items():
         v=voix(r,m,pre);pre=v
         bs=min((n for n in notes if n[0]<b and n[0]+n[2]>a and n[1]<60),key=lambda n:n[1],default=None)
         pads.append([round(a/q*24),round(b/q*24),*v,bs[1]%12 if bs else r])
+    if bt:
+        noms=[]
+        for i in range(int(L//4)):
+            r,m=next((x for a,b,x in ac if a<=i*4+.01<b),ac[-1][2]);noms.append(N[r]+('m' if m[:1] in('m','o','h') else ''))
+        BT=[x for x in rap.batterie(noms,0,bt[0],0,2) if x[2]>=bt[1]]
     out=[];lt=0
     fin=[b for a,b,_ in ac]
     hi=max(n[1] for n in notes);lo=min(n[1] for n in notes)
@@ -124,8 +149,8 @@ for id,(src,q,seg,cut,u,ped,tout) in P.items():
         if m and not me and abs((t/q)%1)<.01 and any(abs(t-a)<.02 for a,_,_ in ac):V+=.08
         T24=round(t/q*24);out.append([T24-lt,p,max(4,round(d/q*24)),round(V*50),1 if me else 0]);lt=T24
     rows=round(L/q);assert abs(rows-L/q)<.01,(id,L/q)
-    res[id]={'r':rows,'c':[round(c/q) for c in cuts],'t':tout,'n':out,'a':pads}
-    print(id,'rangs',rows,'coupes',res[id]['c'],'notes',len(out),'accords',' '.join(N[r]+m for a,b,(r,m) in ac[:14]))
+    res[id]={'r':rows,'c':[round(c/q) for c in cuts],'t':tout,'n':out,'a':pads,'b':[[round(x[2]/q*24),['k8','sn','cl','hh','ho','b8'].index(x[0]),round(x[1]*30),*( [x[3],round(x[4]/q*24),x[5]+12] if len(x)>3 else [])] for x in sorted(BT,key=lambda x:x[2])]}
+    print(id,'rangs',rows,'coupes',res[id]['c'],'notes',len(out),'bat',len(BT),'accords',' '.join(N[r]+m for a,b,(r,m) in ac[:8]))
 def b36(n):
     s=''
     a='0123456789abcdefghijklmnopqrstuvwxyz'
@@ -133,6 +158,6 @@ def b36(n):
     while True:
         s=a[n%36]+s;n//=36
         if not n:return s
-js='// Partitions : domaine public (gravures du projet Mutopia, voir CREDITS). r = rangées, c = coupes des étoiles,\n// n = notes [écart en 1/24 de rangée, hauteur, durée, force, mélodie], a = accords des cordes. Nombres en base 36.\nwindow.PARTITIONS={\n'
-js+=',\n'.join(f'{k}:{{r:{v["r"]},c:{json.dumps(v["c"])},t:{v["t"]},n:"{" ".join(",".join(b36(x) for x in n) for n in v["n"])}",a:"{" ".join(",".join(b36(x) for x in a) for a in v["a"])}"}}' for k,v in res.items())+'\n};\n'
-open('/root/jeu/partitions.js','w').write(js);print(len(js))
+js='// Partitions : domaine public (gravures du projet Mutopia, voir CREDITS). r = rangées, c = coupes des étoiles,\n// n = notes [écart en 1/24 de rangée, hauteur, durée, force, mélodie], a = accords des cordes, b = batterie [instant, instrument, force, hauteur, durée, glissé + 12]. Nombres en base 36.\nwindow.PARTITIONS={\n'
+js+=',\n'.join(f'{k}:{{r:{v["r"]},c:{json.dumps(v["c"])},t:{v["t"]},n:"{" ".join(",".join(b36(x) for x in n) for n in v["n"])}",a:"{" ".join(",".join(b36(x) for x in a) for a in v["a"])}"{",b:" + chr(34) + " ".join(",".join(b36(x) for x in a) for a in v["b"]) + chr(34) if v["b"] else ""}}}' for k,v in res.items())+'\n};\n'
+open('/home/claude/silmotiles/partitions.js','w').write(js);print(len(js))

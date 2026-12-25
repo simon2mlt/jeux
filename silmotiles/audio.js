@@ -1,7 +1,7 @@
 // Son : piano et orchestre échantillonnés, réverbération de salle, percussions de synthèse.
 {
 const AC=window.AudioContext||window.webkitAudioContext;
-let ctx=null,PAN,decal=null,maitre,busNotes,busDoux,busFond,busPerc,reverb,voix=[],bruit;
+let ctx=null,PAN,busSub,decal=null,maitre,busNotes,busDoux,busFond,busPerc,reverb,voix=[],bruit;
 const BUF={},CLES={};
 const vol={notes:.9,fond:.8};
 const attente=[];
@@ -28,6 +28,7 @@ function brancher(c){
   const bus=(g,env,f)=>{const a=c.createGain();a.gain.value=g;let x=a;if(f){const q=c.createBiquadFilter();q.type='lowpass';q.frequency.value=f;q.Q.value=.3;a.connect(q);x=q}x.connect(maitre);const e=c.createGain();e.gain.value=env;x.connect(e).connect(reverb);return a};
   busNotes=bus(vol.notes,.34);busDoux=bus(vol.notes,.4,2600);busFond=bus(vol.fond,.55,5200);busPerc=bus(vol.fond,.12);
   PAN=new Map;for(const b of[busNotes,busDoux,busFond])PAN.set(b,[-.5,-.25,0,.25,.5].map(v=>{if(!c.createStereoPanner)return b;const q=c.createStereoPanner();q.pan.value=v;q.connect(b);return q}));
+  busSub=c.createGain();busSub.gain.value=vol.fond;{const w=c.createWaveShaper(),k=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;k[i]=Math.tanh(x*2.6)/1.5}w.curve=k;const l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=1500;busSub.connect(w).connect(l).connect(maitre)}
   bruit=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=bruit.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 }
 function ouvrir(){
@@ -73,12 +74,21 @@ const PERC={
   cymbale:(t,v=1)=>{souffle(t,1.3,6200,.35,.12*v,'highpass')},
   triangle:(t,v=1)=>{for(const f of[4180,6270]){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.025*v,t);g.gain.exponentialRampToValueAtTime(.0003,t+.8);o.connect(g).connect(busPerc);o.start(t);o.stop(t+.85)}}
 };
-const perc=(n,t,v,p)=>{if(ctx&&PERC[n])PERC[n](Math.max(t,ctx.currentTime),v,p)};
+Object.assign(PERC,{
+  k8:(t,v)=>{grave(t,165,43,.34,.72*v);souffle(t,.009,2600,.6,.14*v)},
+  // basse 808 : sinus saturé, pour rester audible sur un haut-parleur de téléphone
+  b8:(t,v,p,d=1,s=0)=>{const f=440*2**((p-69)/12),e=t+d;for(const[m,k]of[[1,1],[2,.3]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f*m*1.5,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.03);if(s){o.frequency.setValueAtTime(f*m,t+d*.45);o.frequency.exponentialRampToValueAtTime(f*m*2**(s/12),t+d*.45+.13)}
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.62*v*k,t+.006);g.gain.setTargetAtTime(.3*v*k,t+.05,d*.5);g.gain.setTargetAtTime(0,e,.05);o.connect(g).connect(busSub);o.start(t);o.stop(e+.35)}},
+  cl:(t,v)=>{for(const[x,k]of[[0,.5],[.011,.6],[.023,1]])souffle(t+x,k===1?.17:.02,1500,.8,.5*v*k);souffle(t+.023,.1,3600,.7,.18*v)},
+  sn:(t,v)=>{souffle(t,.16,2400,.6,.36*v);grave(t,240,165,.1,.22*v)},
+  hh:(t,v)=>souffle(t,.038,9200,.8,.17*v,'highpass'),
+  ho:(t,v)=>souffle(t,.24,8200,.7,.15*v,'highpass')});
+const perc=(n,t,v,p,d,s)=>{if(ctx&&PERC[n])PERC[n](Math.max(t,ctx.currentTime),v,p,d,s)};
 // l'horloge du son avance par à-coups sur iPhone : on la lisse pour que les notes tombent régulièrement
 const T0=()=>{if(!ctx)return 0;if(decal===null||ctx.state!=='running')return ctx.currentTime;return performance.now()/1000+decal};
 function caler(){if(!ctx||ctx.state!=='running'){decal=null;return}const d=ctx.currentTime-performance.now()/1000;decal=decal===null||Math.abs(d-decal)>.05?d:decal+(d-decal)*.04}
 window.Son={max:44,charger,caler,ouvrir,note,nappe,taire,etouffer,perc,brancher,vol,pret:i=>!!BUF[i],get t(){return T0()},get ctx(){return ctx},
-  regler(n,f){vol.notes=n;vol.fond=f;if(!ctx)return;const t=ctx.currentTime;for(const b of[busNotes,busDoux])b.gain.setTargetAtTime(n,t,.05);for(const b of[busFond,busPerc])b.gain.setTargetAtTime(f,t,.05)},
+  regler(n,f){vol.notes=n;vol.fond=f;if(!ctx)return;const t=ctx.currentTime;for(const b of[busNotes,busDoux])b.gain.setTargetAtTime(n,t,.05);for(const b of[busFond,busPerc,busSub])b.gain.setTargetAtTime(f,t,.05)},
   fausse(){if(!ctx)return;const t=ctx.currentTime;note('piano',33,t,.95,.9);note('piano',34,t,.9,.9);note('piano',39,t+.01,.7,.8);PERC.gc(t,.8)},
   etoile(c){if(!ctx)return;const t=ctx.currentTime,B=c?[67,71,74,79,83]:[64,67,72,76];B.forEach((p,i)=>note('celesta',p+12,t+i*.055,.42,1.4,{fond:1}));PERC.cymbale(t+.02,.8)},
   palier(n){if(!ctx)return;const t=ctx.currentTime;[0,4,7,12].slice(0,2+n).forEach((d,i)=>note('harpe',72+d,t+i*.05,.5,1,{fond:1}))},

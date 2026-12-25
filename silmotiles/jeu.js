@@ -14,7 +14,7 @@ let IM={};
 const nuance=(x,h,a,b)=>{const q=x.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(.62,b);q.addColorStop(1,b);return q};
 function preparer(force){
   const w=innerWidth,h=innerHeight,cle=[w,h,S.r.peau].join();resolution();if(!force&&IM.cle===cle&&R.pret)return;
-  H=h;W=Math.min(w,h*.68);X0=(w-W)/2;const cw=W/4,rh=H/4;D=Math.min(2.5,Math.max(1.5,devicePixelRatio||1),620/rh);
+  H=h;W=Math.min(w,h*.68);X0=(w-W)/2;const cw=W/4,rh=H/4;D=Math.min(3,Math.max(1.5,devicePixelRatio||1),620/rh);
   const cols=PEAUX[S.r.peau]||PEAUX.ebene,rn=Math.min(11,cw*.11);IM={cw,rh,cle,rn,peau:[R.coul(cols[0]),R.coul(cols[1])]};
   R.planche(zone=>{
     const rond=(n,f)=>zone(n,128,128,1,x=>{const q=x.createRadialGradient(64,64,0,64,64,64);f(q);x.fillStyle=q;x.fillRect(0,0,128,128)});
@@ -36,7 +36,7 @@ function preparer(force){
       zone(n+'G',64,64,3.4,x=>{f(x,32,28,33);const q=x.createLinearGradient(0,4,0,60);q.addColorStop(0,'#FFE98F');q.addColorStop(1,'#FFB81E');x.fillStyle=q;x.strokeStyle='#8f4c00';x.lineWidth=2.4;x.lineJoin='round';x.fill();x.stroke()})}
   })}
 // définition de l'écran de jeu : elle baisse d'elle-même si le téléphone peine
-const NIV=[2.5,2,1.5,1.2];let niv=0;const resolution=()=>R.taille(innerWidth,innerHeight,Math.min(devicePixelRatio||1,NIV[niv]));R.refaire=()=>preparer(1);
+const NIV=[3,2.5,2,1.5];let niv=0;const resolution=()=>R.taille(innerWidth,innerHeight,Math.min(devicePixelRatio||1,NIV[niv]));R.refaire=()=>preparer(1);
 // --- décor
 const FC=FONDS.map(f=>f.map(R.coul)),BLANC=[255,255,255],NUIT=[8,12,60];
 const BUL=[...Array(32)].map(()=>({x:alea(),y:alea(),r:alea(1.2,4.2),v:alea(.012,.05)})),GRO=[...Array(4)].map(()=>({x:alea(),y:alea(),r:alea(.16,.34),v:alea(.004,.012),p:alea(6.28)}));let tD=0;
@@ -46,12 +46,12 @@ function decor(dt,a,b,m,pouls,vite){
   for(const o of BUL){o.y-=o.v*dt*(1+vite*5);if(o.y<-.02){o.y=1.02;o.x=alea()}const l=o.r*(1-vite*.4),e=vite>.05?o.r*(1+vite*9):o.r;R.im('disque',o.x*w-l,o.y*h-e,l*2,e*2,.55)}}
 function menu(dt){if(!R.debut())return;decor(dt,1,1,0,0,0);R.fin()}
 // --- partie
-function nouvelleCharte(o){return o.libre||Charte.charter(o.m.id,o.m.D,o.opt||{})}
+function nouvelleCharte(o){return Charte.charter(o.m.id,o.n||0,{v:o.v,rt:o.m.rt,...o.opt})}
 function plateau(i,o){return{i,vives:[],pj:0,lap:0,score:0,serie:0,serieMax:0,parfaits:0,tuiles:0,ratio:1,fini:false,mot:null,halos:[],part:[],doigts:new Map(),faute:null,o}}
 function lancer(o){
   // o : {m, mode:'classique'|'epreuve'|'duel'|'groupe', opt, mult}
-  Son.taire(.25);const ch=nouvelleCharte(o),n=o.mode==='duel'?2:1;
-  P={o,m:o.m,ch,mode:o.mode||'classique',etat:'attente',pos:0,vue:0,v0:o.m.v*(o.mult||1),v:0,vc:1,pal:0,fondA:0,fondB:0,fondM:0,pls:[...Array(n)].map((_,i)=>plateau(i,o)),file:[],fond:window.Fond(o.m),reprises:0,secousse:0,gris:0,flash:0,rayons:0,msg:null,conf:[],vite:0,pouls:0,prochainBat:0,tFaute:0,dep:1+(Math.random()*2|0),t:0,marques:[],audio:null,joues:new Set(),pieces:0,xp:0,gagnes:[]};
+  Son.taire(.25);o.v=o.v||Charte.vitesse(o.m,o.n||0);const ch=nouvelleCharte(o),n=o.mode==='duel'?2:1;
+  P={o,m:o.m,ch,mode:o.mode||'classique',etat:'attente',pos:0,vue:0,v0:o.v*(o.mult||1),v:0,vc:1,pal:0,fondA:0,fondB:0,fondM:0,pls:[...Array(n)].map((_,i)=>plateau(i,o)),file:[],fond:window.Fond(o.m),reprises:0,secousse:0,gris:0,flash:0,rayons:0,msg:null,conf:[],vite:0,pouls:0,prochainBat:0,tFaute:0,dep:1+(Math.random()*2|0),t:0,marques:[],audio:null,joues:new Set(),pieces:0,xp:0,gagnes:[]};
   P.v=P.v0;const T=P.ch.rangs,c=P.ch.coupes;P.seuils=[c[0],c[1],T,T+c[0],T+c[1],2*T];
   if(o.m.son)P.audio={b:o.m.son,s:null,off:o.m.deb||0};
   for(const p of P.pls)remplir(p);

@@ -9,7 +9,7 @@ body{font:500 16px/1.4 Poppins,system-ui,sans-serif;color:#fff;-webkit-user-sele
 h1,h2,h3,p{margin:0}h1,h2,h3,.gros{font-family:Montserrat,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--bleu2)}
-svg{display:block}
+svg,img{display:block}img{-webkit-user-drag:none;pointer-events:none}
 #scene{position:fixed;inset:0;touch-action:none;transform:translateZ(0)}
 #sonde{position:fixed;top:0;height:var(--sh);width:0;visibility:hidden}
 #hap{contain:strict;width:40px;height:30px;position:fixed;left:-99px;top:0;opacity:.01;pointer-events:none}
@@ -45,15 +45,17 @@ h2.t{font-size:21px;margin:26px auto 11px;text-shadow:0 2px 6px rgba(10,20,110,.
 .rond svg{width:22px;height:22px}
 /* morceau du jour */
 .jour{position:relative;border-radius:14px 14px 28px 28px;overflow:hidden;background:linear-gradient(150deg,var(--c0),var(--c1));box-shadow:0 8px 0 rgba(9,14,90,.4),0 18px 30px rgba(8,10,80,.35);min-height:236px;isolation:isolate}
-.jour .poch{position:absolute;right:-9%;bottom:-20%;width:72%;height:auto;aspect-ratio:1;z-index:-2;background:none!important}.jour .poch>g:last-child{display:none}
+.jour .poch{position:absolute;right:-9%;bottom:-16%;width:70%;height:auto;aspect-ratio:1;z-index:-2}
 .jour::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,10,50,.5),rgba(14,10,50,.24) 50%,rgba(14,10,50,0) 78%)}
 .jour>div{padding:20px;display:flex;flex-direction:column;align-items:flex-start;min-height:236px;max-width:82%}
 .jour h1{font-size:29px;margin:4px 0 3px;text-wrap:balance}.jour p{font-size:15px}.jour .act{margin-top:auto;display:flex;gap:10px;align-items:center;padding-top:16px}
-.eti{display:inline-block;border-radius:99px;font-weight:700;font-size:13px;padding:2px 11px;color:#fff;background:var(--vert)}.eti.d1{background:var(--bleu)}.eti.d2{background:#f2641d}.eti.d3{background:#b32be0}
+.eti{display:inline-block;border-radius:99px;font-weight:700;font-size:13px;padding:2px 11px;color:#fff;background:var(--vert)}.eti.rap{background:#1b1430}.eti.cla{background:var(--bleu)}.eti.moi{background:#c2306f}.jour .eti.rap{background:#fff;color:#1b1430}
+.vit{font-weight:700;font-size:13.5px;color:#4d5289;font-variant-numeric:tabular-nums}.jour .vit{color:#fff}
+.niveaux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:14px!important}.niveaux button{min-height:66px;border-radius:4px 4px 14px 14px;background:linear-gradient(#dfe4fa,#fff 30%);color:#3a3f78;font-weight:700;font-size:13.5px;line-height:1.15;padding:8px 3px;box-shadow:0 5px 0 #aab4e4;transition:transform .07s}.niveaux button.n3{font-size:12px;letter-spacing:-.03em;padding-inline:0}.niveaux .on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4);color:#fff}.niveaux .n0.on{background:linear-gradient(#5fb4ff,#2f7dff 55%)}.niveaux .n1.on{background:linear-gradient(#ffa24a,#e85a12 55%)}.niveaux .n2.on{background:linear-gradient(#ff6a7a,#d3163a 55%)}.niveaux .n3.on{background:linear-gradient(#a24aff,#3a0a6a 55%)}
 .eti.j{background:rgba(255,255,255,.95);color:#b3256b}
 /* carte = touche blanche, pochette encastrée, bouton = touche noire */
 .liste{display:grid;gap:9px}
-.carte{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(#fff,#eef1ff);color:var(--encre);border-radius:6px 18px 18px 6px;padding:9px 0 9px 9px;box-shadow:0 5px 0 #aab4e4,0 9px 16px rgba(8,14,90,.25);min-height:94px;text-align:left}
+.carte{content-visibility:auto;contain-intrinsic-size:auto 108px;position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(#fff,#eef1ff);color:var(--encre);border-radius:6px 18px 18px 6px;padding:9px 0 9px 9px;box-shadow:0 5px 0 #aab4e4,0 9px 16px rgba(8,14,90,.25);min-height:94px;text-align:left}
 .carte .poch{width:76px;height:76px;border-radius:12px}
 .carte h3{font-size:16.5px;font-weight:800;line-height:1.14;text-wrap:balance}
 .carte .au{font-size:13.5px;color:var(--pale);line-height:1.25;margin:1px 0 4px}
@@ -84,7 +86,7 @@ h2.t{font-size:21px;margin:26px auto 11px;text-shadow:0 2px 6px rgba(10,20,110,.
 /* profil */
 .niv{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:15px;align-items:center}.niv .n{width:86px;height:104px;border-radius:7px 7px 18px 18px;background:linear-gradient(#45455f,#0c0b14 60%);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 7px 14px rgba(5,8,60,.5);display:grid;place-content:center;text-align:center;font:900 40px/1 Montserrat,sans-serif}.niv .n small{font:700 13px/1.3 Poppins}
 .chif{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px!important}.chif div{background:#fff;color:var(--encre);border-radius:6px 6px 17px 17px;padding:12px 14px;box-shadow:0 5px 0 #aab4e4}.chif b{display:block;font:900 26px/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}.chif span{font-size:14px;color:#4d5289}
-.rec{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:11px;align-items:center;padding:7px 0}.rec+.rec{border-top:1px solid rgba(255,255,255,.16)}.rec .poch{width:44px;height:44px;border-radius:9px}.rec b{font-variant-numeric:tabular-nums;font-weight:700}.rec span{font-size:15px;line-height:1.2}
+.rec{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:11px;align-items:center;padding:7px 0}.rec+.rec{border-top:1px solid rgba(255,255,255,.16)}.rec .poch{width:44px;height:44px;border-radius:9px}.rec small{display:block;font-size:13px;opacity:.85}.rec b{font-variant-numeric:tabular-nums;font-weight:700}.rec span{font-size:15px;line-height:1.2}
 .credits{font-size:13px;line-height:1.5;opacity:.85;margin-top:22px!important}
 /* la navigation est un clavier */
 #clavier{position:fixed;left:0;right:0;bottom:0;height:calc(92px + var(--sb));background:#0d1050;padding:5px 5px 0;display:flex;gap:3px;justify-content:center;box-shadow:0 -4px 0 #c22a4a,0 -10px 24px rgba(5,8,70,.35)}

@@ -1,0 +1,4 @@
+n=$1; p=$2; B=/usr/local/lib/python3.13/site-packages/lilypond-binaries; w=$(mktemp -d); cp -r mutopia/ftp/$p/* $w/; cd $w
+for f in $(find . -name "*.ly"); do python3 -I $B/bin/convert-ly -e $f >/dev/null 2>&1; sed -i -E 's/\\sustainUp/\\sustainOff/g; s/\\sustainDown/\\sustainOn/g; /override-auto-beam-setting/d; /InstrumentName/d; s/note #"4"/note {4}/g; s/note #"8"/note {8}/g; s/([_^-])\|/\1!/g' $f; sed -i -E 's/\\applyMusic #unfold-repeats//g; s/#\(set-octavation (-?[0-9])\)/\\ottava #\1/g; /make-moment [0-9]+ [0-9]+ 0 0/d' $f; done
+for f in $(grep -rlE "\\\\midi" --include=*.ly . | grep -v "let\.ly" | head -4); do (cd $(dirname $f); timeout 90 $B/bin/lilypond -dno-print-pages -s $(basename $f) >/tmp/$n.log 2>&1); done
+i=0; for x in $(find . -name "*.mid*" | sort); do cp $x ~/src/mid/$n-$i.mid; i=$((i+1)); done; echo $n $i; [ $i = 0 ] && grep -A2 -i error /tmp/$n.log | head -8 | cut -c1-200

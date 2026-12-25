@@ -3,7 +3,6 @@ SILMOTILES : CRÉDITS
 Musiques : domaine public. Notes tirées des gravures du projet Mutopia (mutopiaproject.org), découpées et arrangées pour le jeu.
 
 - Für Elise (BeethovenLv) : gravure de Stelios Samelis, CC0-1.0
-- Gymnopédie No. 1 (SatieE) : gravure de Evin Robertson, CC0-1.0
 - Gnossienne No. 1 (SatieE) : gravure de Knute Snortum, CC-BY-SA-4.0
 - Suite Bergamasque: Clair de Lune (DebussyC) : gravure de Keith OHara, CC0-1.0
 - Sonata No. 14 “Moonlight” (1st Movement: Adagio sostenuto) (BeethovenLv) : gravure de Stewart Holmes, CC-BY-SA-4.0
@@ -12,21 +11,31 @@ Musiques : domaine public. Notes tirées des gravures du projet Mutopia (mutopia
 - Sonata Facile - First movement (MozartWA) : gravure de Alejandro Sierra, CC-BY-SA-4.0
 - Das Wohltemperierte Clavier I, Praeludium I (BachJS) : gravure de Tobias Erbsland, CC0-1.0
 - In the Hall of the Mountain King (GriegE) : gravure de Coyau, CC0-1.0
-- The Entertainer (JoplinS) : gravure de Chris Sawer, CC0-1.0
 - Première Arabesque (DebussyC) : gravure de Keith OHara, CC0-1.0
 - Fantaisie-Impromptu (ChopinFF) : gravure de Guy D. Lederfein, CC0-1.0
-- The Blue Danube Waltz (main theme) (StraussJJ) : gravure de Nikos Kouremenos, CC-BY-SA-4.0
-- Waltz No. 15 (BrahmsJ) : gravure de Brian D. Rude, CC0-1.0
 - Sonata No. 8 “Pathétique” (2nd Movement: Adagio cantabile) (BeethovenLv) : gravure de Chris Sawer, CC0-1.0
-- Pavane (FaureG) : gravure de Gabriel Hondet, CC-BY-SA-4.0
-- Greensleeves (Traditional) : gravure de Ralf Axel Gehlert, CC0-1.0
-- Silent Night (GruberFX) : gravure de Daniel Widyanto, CC-BY-SA-4.0
-- Menuet (BachJS) : gravure de Allen Garvin, CC0-1.0
 - canon3 (PachelbelJ) : gravure de Mutopia, domaine public
 - Spanish Romance (Anonymous) : gravure de jeff covey, CC-BY-SA-4.0
 - L'Inverno / Winter (VivaldiA) : gravure de Anonymous, CC-BY-SA-4.0
+- Étude op. 10 n° 12 « Révolutionnaire », étude op. 10 n° 9, étude op. 25 n° 1 (ChopinFF) : gravures de Roland Goretzki, CC0-1.0
+- Ballade n° 1 (ChopinFF) : gravure de Javier Ruiz-Alma, CC-BY-SA-4.0
+- Préludes op. 28 n° 16 et 24 (ChopinFF) : gravures de Knute Snortum, CC-BY-SA-4.0
+- Prélude op. 28 n° 4 (ChopinFF) : gravure de Magnus Lewis-Smith, CC0-1.0
+- Valse op. 64 n° 1 « Minute » (ChopinFF) : gravure de Magnus Lewis-Smith, CC0-1.0
+- Sonate n° 8 « Pathétique », 1er et 3e mouvements (BeethovenLv) : gravures de Chris Sawer, CC0-1.0
+- Sonate n° 1, 4e mouvement (BeethovenLv) : gravure de Stelios Samelis, CC0-1.0
+- Prélude op. 3 n° 2 (RachmaninoffS) : gravure de Petro Kostandy, CC-BY-SA-4.0
+- Prélude op. 23 n° 5 (RachmaninoffS) : gravure de Joram Berger, CC-BY-SA-4.0
+- Toccata et fugue BWV 565 (BachJS) : gravure anonyme, CC0-1.0
+- Prélude BWV 847 (BachJS) : gravure de Davide Castellone, CC0-1.0
+- Prélude BWV 999 (BachJS) : gravure de Jakob Bagterp, CC0-1.0
+- Impromptus D. 899 n° 2, 3 et 4 (SchubertF) : gravures de Ph. Raynaud, CC0-1.0
+- Dies irae, Requiem KV 626 (MozartWA) : gravure de Martin Norbäck, CC0-1.0
+- Caprice n° 24 (PaganiniN) : gravure de Samuel Rummel, CC-BY-SA-4.0
+- Recuerdos de la Alhambra (TarregaF) : gravure de Stewart Holmes, CC-BY-SA-3.0
+- Étude op. 2 n° 1 (ScriabinA) : gravure de Guy D. Lederfein, CC0-1.0
 
-Ode à la joie, Vive le vent, Korobeïniki et Carol of the Bells : arrangements écrits pour Silmotiles.
+Instrus rap (Périph à 2 h, Bitume, Vitres teintées, Dernier étage, Or froid, Gyrophare, Ruelle, Minuit pile, Moteur chaud, Trois couronnes) : compositions originales écrites pour Silmotiles. Versions trap et drill : arrangements des partitions ci-dessus.
 Piano : Salamander Grand Piano V3, Alexander Holm, CC BY 3.0.
 Orchestre : FluidR3 GM, Frank Wen, licence MIT.
 Polices : Montserrat et Poppins, SIL Open Font License.

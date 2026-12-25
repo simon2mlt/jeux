@@ -5,8 +5,8 @@ const PERSO=window.PERSO=[];
 let bd;const base=()=>bd||(bd=new Promise((ok,non)=>{const q=indexedDB.open('silmotiles',1);q.onupgradeneeded=()=>q.result.createObjectStore('m',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>non(q.error)}));
 const op=(mode,f)=>base().then(b=>new Promise((ok,non)=>{const t=b.transaction('m',mode),r=f(t.objectStore('m'));t.oncomplete=()=>ok(r.result);t.onerror=()=>non(t.error)}));
 const COUL=[['#36d6ff','#6a2be0'],['#ff9ec4','#c2306f'],['#ffd15c','#c4472d'],['#8ff0d8','#2a7fd0'],['#c58bff','#3a1480'],['#ffb86b','#5a2350']];
-function inscrire(x){const h=Math.abs(Charte.graine(x.id)),m={id:x.id,t:x.t,a:x.audio?'Ma musique':'Ma musique, au piano',D:x.D,v:x.v,rt:x.rt||2,rm:x.rm||8,ins:'piano',acc:'piano',nap:x.audio?0:.8,f:COUL[h%6],perso:1,audio:!!x.audio,deb:x.deb||0,tamb:x.tamb};
-  const N=x.N.map(n=>({t:n[0],p:n[1],d:n[2],v:n[3],m:n[4]}));PARTITIONS[x.id]={r:x.r,c:x.c,t:x.audio?0:.15,N,A:x.A};const i=PERSO.findIndex(p=>p.id===x.id);if(i>=0)PERSO[i]=m;else PERSO.push(m);return m}
+function inscrire(x){if(x.ana)x={...x,...depuisAnalyse(x.ana,x.t)};const h=Math.abs(Charte.graine(x.id)),m={id:x.id,t:x.t,a:x.audio?'Ma musique':'Ma musique, au piano',g:'moi',mx:1.4,v:x.v,rt:x.rt||2,rm:x.rm||8,ins:'piano',acc:'piano',nap:x.audio?0:.8,f:COUL[h%6],perso:1,audio:!!x.audio,deb:x.deb||0,tamb:x.tamb};
+  const N=x.N.map(n=>({t:n[0],p:n[1],d:n[2],v:n[3],m:n[4]}));PARTITIONS[x.id]={audio:!!x.audio,r:x.r,c:x.c,t:x.audio?0:.15,N,A:x.A};const i=PERSO.findIndex(p=>p.id===x.id);if(i>=0)PERSO[i]=m;else PERSO.push(m);return m}
 const lister=()=>op('readonly',s=>s.getAll()).then(L=>{for(const x of L||[])try{inscrire(x)}catch(e){}}).catch(()=>{});
 const oublier=id=>{const i=PERSO.findIndex(p=>p.id===id);if(i>=0)PERSO.splice(i,1);delete PARTITIONS[id];return op('readwrite',s=>s.delete(id)).catch(()=>{})};
 async function preparerAudio(m){if(!m.audio||m.son)return;const x=await op('readonly',s=>s.get(m.id));m.son=await decoder(await x.audio.arrayBuffer(),x.duree)}
@@ -43,7 +43,7 @@ function depuisMidi(ab,nom){
     for(const n of G){while(n.p<28)n.p+=12;while(n.p>100)n.p-=12;const me=ok&&n.p===top&&n.m;N.push([Math.round(t/q*24),n.p,Math.max(4,Math.round(n.d/q*24)),me?.72+.25*n.v:.3+.22*n.v,me?1:0]);if(me)tenu.push([t+n.d*.9,n.p])}}
   const r=Math.round(L/q),bar=M.mes/q,c1=Math.max(bar,Math.round(r/3/bar)*bar),c2=Math.max(c1+bar,Math.round(r*2/3/bar)*bar);let tamb;
   if(bat.length){tamb={};for(const n of bat){const t=n.t-deb;if(t<0||t>=L)continue;const x=t/q,k=n.p<=36?'gc':n.p===38||n.p===40||n.p===39?'cc':[42,44,46].includes(n.p)?'ch':[49,57,51,59].includes(n.p)?'cymbale':n.p<50?'timbale':'ch',i=Math.floor(x*2+.01);(tamb[i]=tamb[i]||[]).push([k,.35+.5*n.v,x])}}
-  return{t:nom,v,rt:Math.max(1,Math.round(1/q)),rm:Math.max(1,Math.round(bar)),D:v<3.4?0:v<4.4?1:v<5.5?2:3,r,c:[c1,c2,r].map(Math.round),N,A:accords(tous,L,M.mes>=4?M.mes/2:M.mes,q),tamb}}
+  return{t:nom,v,rt:Math.max(1,Math.round(1/q)),rm:Math.max(1,Math.round(bar)),r,c:[c1,c2,r].map(Math.round),N,A:accords(tous,L,M.mes>=4?M.mes/2:M.mes,q),tamb}}
 // --- analyse d'un enregistrement
 async function decoder(ab,max=115){
   const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,32000),b=await new Promise((ok,non)=>{const p=c.decodeAudioData(ab,ok,non);p&&p.catch&&p.catch(non)});
@@ -62,16 +62,17 @@ async function analyser(b,suivi){
   const[,bpm,ph]=best,T=60/bpm;let q=.5;if(bpm/60/q<3)q=.25;const pas=T*q;let deb=ph+F/2/sr;while(deb-pas>=0)deb-=pas;
   let r=Math.floor((Math.min(duree,b.duration)-deb)/pas/8)*8;const f=[];for(let i=0;i<r;i++){const t=deb-F/2/sr+i*pas;let z=0,p=0;for(let d=-.045;d<=.046;d+=.0075){const y=at(t+d);if(y>z){z=y;p=t+d}}f.push([z,haut[Math.min(m-1,Math.max(0,Math.round((p+.03)*fs)))]])}
   return{bpm,v:1/pas,deb,r,f,rt:Math.round(1/q)}}
-function depuisAnalyse(a,nom,D){
-  const v=a.v,part=[.42,.56,.72,.86][D],N=[],loc=16;let vide=0;for(let i=0;i<a.r;i++){const z=a.f.slice(Math.max(0,i-loc),i+loc+1).map(x=>x[0]).sort((x,y)=>y-x),s=z[Math.min(z.length-1,Math.floor(z.length*part))],fort=i%a.rt===0;if(a.f[i][0]>1e-3&&a.f[i][0]*(fort?1.3:1)>=s||vide>=7){N.push([i*24,Math.max(45,Math.min(96,a.f[i][1])),24,.7,1]);vide=0}else vide++}
-  const c1=Math.round(a.r/24)*8,c2=Math.round(a.r/12)*8;return{t:nom,v,D,rt:a.rt,rm:a.rt*4,deb:a.deb,r:a.r,c:[c1,Math.max(c1+8,c2),a.r],N,A:[{a:0,b:a.r,v:[60,64,67],r:0}]}}
+// toutes les attaques sont gardées avec leur force ; le niveau choisi décide ensuite lesquelles deviennent des tuiles
+function depuisAnalyse(a,nom){
+  const N=[],loc=16;let vide=0;for(let i=0;i<a.r;i++){const z=a.f.slice(Math.max(0,i-loc),i+loc+1).reduce((m,x)=>Math.max(m,x[0]),1e-6),k=Math.min(1,a.f[i][0]/z*(i%a.rt===0?1.25:1));if(k>.07||vide>=5){N.push([i*24,Math.max(45,Math.min(96,a.f[i][1])),24,Math.max(.02,k),1]);vide=0}else vide++}
+  const c1=Math.round(a.r/24)*8,c2=Math.round(a.r/12)*8;return{t:nom,v:a.v,rt:a.rt,rm:a.rt*4,deb:a.deb,r:a.r,c:[c1,Math.max(c1+8,c2),a.r],N,A:[{a:0,b:a.r,v:[60,64,67],r:0}]}}
 const propre=n=>n.replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_]+/g,' ').trim().slice(0,48)||'Mon morceau';
 async function ajouter(fichier,suivi){
   const ab=await fichier.arrayBuffer(),nom=propre(fichier.name),id='moi'+Date.now().toString(36);let x;
   const est=new Uint8Array(ab.slice(0,4)).join()==='77,84,104,100';
   if(est){x={id,...depuisMidi(ab,nom)}}
-  else{const blob=new Blob([ab.slice(0)],{type:fichier.type}),b=await decoder(ab);if(b.duration<15)throw Error('court');const a=await analyser(b,suivi);if(a.r<48)throw Error('court');x={id,...depuisAnalyse(a,nom,1),audio:blob,ana:a,duree:115};const m=inscrire(x);m.son=b;await op('readwrite',s=>s.put(x)).catch(()=>{x.nonGarde=1});return{m,x}}
+  else{const blob=new Blob([ab.slice(0)],{type:fichier.type}),b=await decoder(ab);if(b.duration<15)throw Error('court');const a=await analyser(b,suivi);if(a.r<48)throw Error('court');x={id,...depuisAnalyse(a,nom),audio:blob,ana:a,duree:115};const m=inscrire(x);m.son=b;await op('readwrite',s=>s.put(x)).catch(()=>{x.nonGarde=1});return{m,x}}
   await op('readwrite',s=>s.put(x)).catch(()=>{x.nonGarde=1});return{m:inscrire(x),x}}
-async function regler(id,ch){let x=await op('readonly',s=>s.get(id)).catch(()=>null);if(!x)return;if(ch.t)x.t=ch.t;if(ch.D!==undefined){if(x.ana){const y=depuisAnalyse(x.ana,x.t,ch.D);x={...x,...y}}else x.D=ch.D}const an=PERSO.find(p=>p.id===id),m=inscrire(x);if(an&&an.son)m.son=an.son;await op('readwrite',s=>s.put(x)).catch(()=>{});return m}
+async function regler(id,ch){let x=await op('readonly',s=>s.get(id)).catch(()=>null);if(!x)return;if(ch.t)x.t=ch.t;const an=PERSO.find(p=>p.id===id),m=inscrire(x);if(an&&an.son)m.son=an.son;await op('readwrite',s=>s.put(x)).catch(()=>{});return m}
 window.Import={ajouter,lister,oublier,regler,preparerAudio,_:{midi,depuisMidi,analyser,depuisAnalyse,decoder}};
 }
