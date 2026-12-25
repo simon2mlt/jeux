@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Silmotiles</title>
+<meta name="claude:search" content="Jeu de rythme au piano : des tuiles noires descendent sur quatre colonnes, on les touche pour jouer soi-même des airs célèbres comme La Lettre à Élise, Clair de lune ou la Marche turque. Étoiles, couronnes, vitesse qui monte, défis, duel sur un même téléphone et import de sa propre musique. Autres noms : piano tiles, jeu de tuiles de piano.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Silmotiles">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1b3fd0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="jeu.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Zone de jeu"></canvas>
+<div id="sonde"></div>
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<button id="pause" aria-label="Pause"><i></i><i></i></button>
+<main id="ecran"></main>
+<nav id="clavier"></nav>
+<div id="voile"></div>
+<div id="intro"><div class="logo grand"><b>Silmo</b><span><i>t</i><i>i</i><i>l</i><i>e</i><i>s</i></span></div><div class="jauge"><em></em></div><p>On accorde le piano</p></div>
+<script src="etat.js"></script>
+<script src="partitions.js"></script>
+<script src="charte.js"></script>
+<script src="audio.js"></script>
+<script src="morceaux.js"></script>
+<script src="importer.js"></script>
+<script src="rendu.js"></script>
+<script src="jeu.js"></script>
+<script src="ecrans.js"></script>
+</body>
+</html>

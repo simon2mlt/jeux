@@ -1,0 +1,32 @@
+SILMOTILES : CRÉDITS
+
+Musiques : domaine public. Notes tirées des gravures du projet Mutopia (mutopiaproject.org), découpées et arrangées pour le jeu.
+
+- Für Elise (BeethovenLv) : gravure de Stelios Samelis, CC0-1.0
+- Gymnopédie No. 1 (SatieE) : gravure de Evin Robertson, CC0-1.0
+- Gnossienne No. 1 (SatieE) : gravure de Knute Snortum, CC-BY-SA-4.0
+- Suite Bergamasque: Clair de Lune (DebussyC) : gravure de Keith OHara, CC0-1.0
+- Sonata No. 14 “Moonlight” (1st Movement: Adagio sostenuto) (BeethovenLv) : gravure de Stewart Holmes, CC-BY-SA-4.0
+- Nocturne (ChopinFF) : gravure de Renato Biolcati Rinaldi, CC-BY-SA-4.0
+- Sonate Opus KV 331 - Rondo Alla Turca (MozartWA) : gravure de Rune Zedeler and Chris Sawer, CC0-1.0
+- Sonata Facile - First movement (MozartWA) : gravure de Alejandro Sierra, CC-BY-SA-4.0
+- Das Wohltemperierte Clavier I, Praeludium I (BachJS) : gravure de Tobias Erbsland, CC0-1.0
+- In the Hall of the Mountain King (GriegE) : gravure de Coyau, CC0-1.0
+- The Entertainer (JoplinS) : gravure de Chris Sawer, CC0-1.0
+- Première Arabesque (DebussyC) : gravure de Keith OHara, CC0-1.0
+- Fantaisie-Impromptu (ChopinFF) : gravure de Guy D. Lederfein, CC0-1.0
+- The Blue Danube Waltz (main theme) (StraussJJ) : gravure de Nikos Kouremenos, CC-BY-SA-4.0
+- Waltz No. 15 (BrahmsJ) : gravure de Brian D. Rude, CC0-1.0
+- Sonata No. 8 “Pathétique” (2nd Movement: Adagio cantabile) (BeethovenLv) : gravure de Chris Sawer, CC0-1.0
+- Pavane (FaureG) : gravure de Gabriel Hondet, CC-BY-SA-4.0
+- Greensleeves (Traditional) : gravure de Ralf Axel Gehlert, CC0-1.0
+- Silent Night (GruberFX) : gravure de Daniel Widyanto, CC-BY-SA-4.0
+- Menuet (BachJS) : gravure de Allen Garvin, CC0-1.0
+- canon3 (PachelbelJ) : gravure de Mutopia, domaine public
+- Spanish Romance (Anonymous) : gravure de jeff covey, CC-BY-SA-4.0
+- L'Inverno / Winter (VivaldiA) : gravure de Anonymous, CC-BY-SA-4.0
+
+Ode à la joie, Vive le vent, Korobeïniki et Carol of the Bells : arrangements écrits pour Silmotiles.
+Piano : Salamander Grand Piano V3, Alexander Holm, CC BY 3.0.
+Orchestre : FluidR3 GM, Frank Wen, licence MIT.
+Polices : Montserrat et Poppins, SIL Open Font License.
