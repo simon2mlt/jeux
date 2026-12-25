@@ -1,0 +1,6 @@
+SIMALTO : CRÉDITS
+
+Dessin, musique, bruitages et code : créés pour le jeu.
+Piano : Salamander Grand Piano V3, Alexander Holm, CC BY 3.0.
+Orchestre : FluidR3 GM, Frank Wen, licence MIT.
+Polices : Montserrat et Poppins, SIL Open Font License.

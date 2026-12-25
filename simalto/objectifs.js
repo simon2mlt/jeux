@@ -1,0 +1,34 @@
+// 60 rangs de trois objectifs par univers : une adresse, une distance, une collecte.
+{
+// clé, départ, progression, mode ('r' en une descente, 'c' au total), phrase
+const n=(a,b)=>v=>v>1?b.replace('#',sep(v)):a;
+const A={M:[
+[['saltos',1,.4,'r',n('Réussis un salto','Réussis # saltos en une descente')],['cables',1,.3,'r',n('Glisse sur une guirlande','Glisse sur # guirlandes en une descente')],['rebonds',1,.12,'r',n('Rebondis sur un rocher','Rebondis sur # rochers en une descente')],['gouffres',1,.12,'r',n('Franchis un gouffre','Franchis # gouffres en une descente')]],
+[['doubles',1,.2,'r',n('Réussis un double salto','Réussis # doubles saltos en une descente')],['saltoG',1,.15,'r',n('Réussis un salto au-dessus d’un gouffre','Réussis # saltos au-dessus d’un gouffre')],['suiteC',2,.18,'r',v=>`Enchaîne ${v} câbles sans toucher le sol`],['combo',300,90,'r',v=>`Pose un enchaînement de ${sep(v)} points`],['figs',3,.12,'r',v=>`Enchaîne ${v} figures d’affilée`]],
+[['pulv',3,.3,'r',v=>`Pulvérise ${v} rochers en une descente`],['semes',1,.2,'r',n('Sème l’ancien du village','Sème # poursuivants en une descente')],['feux',1,.1,'c',n('Rebondis sur un feu de camp','Rebondis sur # feux de camp')],['bout',2,.4,'r',v=>`Saute du bout d’un câble ${v} fois en une descente`],['doubles',3,.4,'r',v=>`Réussis ${v} doubles saltos en une descente`]],
+[['boucles',1,.4,'r',n('Fais une boucle en vol plané','Fais # boucles en une descente')],['volM',200,45,'r',v=>`Plane sur ${sep(v)} mètres en une descente`],['long',1,.2,'c',n('Glisse 60 mètres sans quitter les câbles','Réussis # très longues glisses')],['combo',2500,500,'r',v=>`Pose un enchaînement de ${sep(v)} points`]],
+[['saltoC',2,.3,'r',v=>`Pose ${v} saltos sur un câble en une descente`],['arches',1,.2,'c',n('Passe sous une arche en vol','Passe sous # arches en vol')],['rasants',1,.3,'c',n('Réussis un salto rasant','Réussis # saltos rasants')],['figs',6,.25,'r',v=>`Enchaîne ${v} figures d’affilée`]],
+[['triples',1,.3,'r',n('Réussis un triple salto','Réussis # triples saltos en une descente')],['combo',10000,1500,'r',v=>`Pose un enchaînement de ${sep(v)} points`],['arches',2,.4,'r',v=>`Passe sous ${v} arches en une descente`],['semes',3,.3,'r',v=>`Sème ${v} poursuivants en une descente`]]],
+D:[
+[['saltos',1,.4,'r',n('Réussis un salto dans les dunes','Réussis # saltos en une descente')],['ballons',1,.25,'r',n('Rebondis sur une montgolfière','Rebondis sur # montgolfières en une descente')],['cables',1,.3,'r',n('Glisse sur un câble','Glisse sur # câbles en une descente')],['rebonds',1,.12,'r',n('Rebondis sur un rocher','Rebondis sur # rochers en une descente')]],
+[['doubles',1,.2,'r',n('Réussis un double salto','Réussis # doubles saltos en une descente')],['tornades',1,.12,'r',n('Laisse une tornade t’emporter','Prends # tornades en une descente')],['ponts',1,.25,'r',n('Traverse un pont suspendu','Traverse # ponts en une descente')],['combo',300,90,'r',v=>`Pose un enchaînement de ${sep(v)} points`],['figs',3,.12,'r',v=>`Enchaîne ${v} figures d’affilée`]],
+[['pulv',3,.3,'r',v=>`Brise ${v} obstacles en une descente`],['semes',1,.2,'r',n('Sème le lémurien','Sème # poursuivants en une descente')],['lianes',3,.4,'r',v=>`Glisse sur ${v} lianes en une descente`],['parois',1,.3,'r',n('Glisse sur une paroi de canyon','Glisse sur # parois en une descente')]],
+[['boucles',1,.4,'r',n('Fais une boucle en vol plané','Fais # boucles en une descente')],['volM',200,45,'r',v=>`Plane sur ${sep(v)} mètres en une descente`],['paroiS',2,.3,'r',v=>`Saute depuis ${v} parois en une descente`],['combo',2500,500,'r',v=>`Pose un enchaînement de ${sep(v)} points`]],
+[['ballonS',1,.3,'r',n('Rebondis sur un ballon, puis fais un salto','Fais # saltos après un ballon en une descente')],['saltoC',2,.3,'r',v=>`Pose ${v} saltos sur un câble en une descente`],['rasants',1,.3,'c',n('Réussis un salto rasant','Réussis # saltos rasants')],['figs',6,.25,'r',v=>`Enchaîne ${v} figures d’affilée`]],
+[['triples',1,.3,'r',n('Réussis un triple salto','Réussis # triples saltos en une descente')],['combo',10000,1500,'r',v=>`Pose un enchaînement de ${sep(v)} points`],['tornades',3,.3,'r',v=>`Prends ${v} tornades en une descente`],['semes',3,.3,'r',v=>`Sème ${v} poursuivants en une descente`]]]};
+const DI=[['dist',500,170,'r',v=>`Parcours ${sep(v)} m en une descente`],['dist',2000,700,'c',v=>`Parcours ${sep(v)} m au total`],['score',1200,650,'r',v=>`Marque ${sep(v)} points en une descente`],['cableM',60,22,'r',v=>`Glisse ${sep(v)} m sur les câbles en une descente`]];
+const CO={M:[['pieces',30,8,'r',v=>`Ramasse ${sep(v)} pièces en une descente`],['animaux',2,1.05,'r',v=>`Attrape ${v} animaux en une descente`],['pieces',100,45,'c',v=>`Ramasse ${sep(v)} pièces au total`],['animaux',8,3,'c',v=>`Attrape ${v} animaux au total`],['bonus',1,.14,'r',n('Attrape un bonus','Attrape # bonus en une descente')]],D:[['pieces',30,8,'r',v=>`Ramasse ${sep(v)} pièces en une descente`],['jarres',1,.35,'c',n('Brise une jarre','Brise # jarres')],['pieces',100,45,'c',v=>`Ramasse ${sep(v)} pièces au total`],['bonus',1,.14,'r',n('Attrape un bonus','Attrape # bonus en une descente')],['eauM',40,9,'r',v=>`Glisse ${sep(v)} m sur l’eau en une descente`]]};
+const rond=v=>v<20?Math.floor(v):v<200?Math.round(v/5)*5:v<2000?Math.round(v/50)*50:Math.round(v/500)*500;
+const O=window.Objectifs={};
+O.rang=(m,r)=>{const e=Math.min(5,Math.floor((r-1)/10)),q=(r-1)%10,L=A[m][e],f=(d,x)=>({k:d[0],n:rond(d[1]+d[2]*x),m:d[3],t:d[4](rond(d[1]+d[2]*x))});const a=L[(q+(m==='D'&&0))%L.length],b=DI[(r+(m==='D'?2:0))%4],c=CO[m][(r*2+(r/5|0))%CO[m].length];return[f(a,q*1.25+(q/L.length|0)),f(b,r-1),f(c,r-1)]};
+O.monde=()=>{const E=Jeu.E;return E&&E.m==='V'?(Ciel.U>.5?'D':'M'):E?E.m:S.monde==='D'?'D':'M'};
+O.lire=(m=O.monde())=>{const r=S.niv[m],L=O.rang(m,Math.min(60,r));return L.map((o,i)=>({...o,fait:r>60||S.obj[m][i]===true,v:S.obj[m][i]===true?o.n:o.m==='c'?(S.obj[m][i]||0):0}))};
+let base=null,bm='',tt=0;
+O.debut=()=>{base=null};
+O.suivre=(fin)=>{const E=Jeu.E;if(!E||E.mode==='calme')return;if(!fin&&(tt+=1)%6)return;const m=O.monde();if(!base||bm!==m){base={...E.q};bm=m}const r=S.niv[m];if(r>60)return;const L=O.rang(m,r),ob=S.obj[m];
+  for(let i=0;i<3;i++){if(ob[i]===true)continue;const o=L[i],cur=E.q[o.k]||0;if(o.m==='c'){const d=cur-(base[o.k]||0);if(d>0)ob[i]=(+ob[i]||0)+d;if(ob[i]>=o.n)reussi(i,o)}else if(cur>=o.n)reussi(i,o)}
+  base={...E.q}};
+const reussi=(i,o)=>{const m=bm;S.obj[m][i]=true;garder();Son.objectif();Ecrans.dire(o.t,1)};
+// à la fin d'une descente : passage au rang suivant
+O.valider=()=>{const L=[];for(const m of['M','D'])if(S.niv[m]<=60&&S.obj[m].every(x=>x===true)){S.niv[m]++;S.obj[m]=[0,0,0];const g=50+S.niv[m]*10;S.pieces+=g;L.push({m,r:S.niv[m],g,p:PERSOS.findIndex(p=>p.niv===S.niv[m]&&p.niv>Math.min(S.niv.M,S.niv.D)-0&&p.niv===meilleurNiv())})}garder();return L};
+}

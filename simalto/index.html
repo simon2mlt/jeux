@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Simalto</title>
+<meta name="description" content="Un jeu de glisse sans fin, des montagnes enneigées aux dunes du désert. Un seul doigt suffit.">
+<meta name="theme-color" content="#2A2352">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Simalto"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png">
+<link rel="stylesheet" href="jeu.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Simalto, jeu de glisse"></canvas>
+<div id="hud" hidden><div id="g"><b id="dist">0 m</b><span id="meil"></span></div><div id="enc" aria-live="off"><span id="encN"></span><b id="encP"></b></div><div id="d"><i class="or"></i><b id="pcs">0</b><button id="bp" aria-label="Pause"><i></i><i></i></button></div><div id="eff"></div><button id="cape" hidden aria-label="Ouvrir la cape"><svg viewBox="0 0 64 64"><path d="M52 14C40 8 34 24 24 20S10 22 6 32c8-4 12 2 20 2s14-14 26-8z" fill="#FF7B3A"/><path d="M50 30C40 26 36 40 26 38S14 42 12 50c6-4 12-2 18-4s12-12 22-8z" fill="#FFC95A"/></svg></button></div>
+<div id="dire" aria-live="polite"></div>
+<main id="ecran"></main>
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<script src="etat.js"></script><script src="gl.js"></script><script src="decor.js"></script><script src="monde.js"></script><script src="perso.js"></script><script src="son.js"></script><script src="objectifs.js"></script><script src="jeu.js"></script><script src="ecrans.js"></script>
+</body>
+</html>
